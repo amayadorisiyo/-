@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>still. — Alternative Rock Discovery</title>
+  <meta property="og:title" content="still. — Alternative Rock Discovery" />
+  <meta property="og:description" content="オルタナティブロックに特化したミニマル楽曲ディスカバリー・アーカイブ" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root,
+    [data-theme="paper"] {
+      --bg: #F3F0E8;
+      --surface: #EAE7DF;
+      --surface-hover: #E2DFD5;
+      --border: rgba(20, 20, 20, 0.12);
+      --border-strong: rgba(20, 20, 20, 0.24);
+      --ink: #141414;
+      --ink-muted: #6E6A63;
+      --ink-subtle: #9E9990;
+      --accent: #C43E2B;
+      --btn-bg: #141414;
+      --btn-ink: #F3F0E8;
+      --backdrop: rgba(20, 20, 20, 0.28);
+    }
+
+    [data-theme="noir"] {
+      --bg: #0B0B0B;
+      --surface: #151515;
+      --surface-hover: #1E1E1E;
+      --border: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.24);
+      --ink: #EAEAEA;
+      --ink-muted: #7A7A7A;
+      --ink-subtle: #4E4E4E;
+      --accent: #E04F3A;
+      --btn-bg: #EAEAEA;
+      --btn-ink: #0B0B0B;
+      --backdrop: rgba(0, 0, 0, 0.65);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.26s ease, color 0.26s ease;
+    }
+
+    /* Subtle analog film grain overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      pointer-events: none;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* App Shell */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Minimal Top Header */
+    .masthead {
+      flex-shrink: 0;
+      width: 100%;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: background-color 0.26s ease, border-color 0.26s ease;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      user-select: none;
+    }
+
+    .wordmark {
+      font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 1.55rem;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+
+    .masthead-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .masthead-btn {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 6px 2px;
+      white-space: nowrap;
+      transition: color 0.18s ease;
+    }
+
+    .masthead-btn:hover,
+    .masthead-btn:focus-visible {
+      color: var(--ink);
+      outline: none;
+    }
+
+    .masthead-sep {
+      width: 1px;
+      height: 11px;
+      background-color: var(--border);
+      flex-shrink: 0;
+    }
+
+    /* Horizontal Scrollable Genre Bar */
+    .genre-bar {
+      flex-shrink: 0;
+      width: 100%;
+      min-height: 46px;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 11px 20px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      transition: background-color 0.26s ease, border-color 0.26s ease;
+    }
+
+    .genre-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .genre-tab {
+      flex-shrink: 0;
+      position: relative;
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--ink-muted);
+      padding: 4px 2px;
+      line-height: 1.4;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.18s ease;
+    }
+
+    .genre-tab:hover {
+      color: var(--ink);
+    }
+
+    .genre-tab.active {
+      color: var(--ink);
+    }
+
+    .genre-tab.active::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Main Editorial Stage */
+    .stage-wrap {
+      flex: 1;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .editorial-card {
+      width: 100%;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 0 28px;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease;
+    }
+
+    .editorial-card.is-switching {
+      opacity: 0;
+      transform: translateY(7px);
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 28px;
+      font-size: 0.68rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .meta-genre {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .meta-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .track-title {
+      font-size: clamp(1.85rem, 6.2vw, 3.4rem);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      word-break: break-word;
+      text-wrap: balance;
+      margin-bottom: 16px;
+    }
+
+    .track-artist {
+      font-size: clamp(1.02rem, 3vw, 1.35rem);
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--ink-muted);
+      letter-spacing: -0.01em;
+      word-break: break-word;
+    }
+
+    .track-album {
+      margin-top: 10px;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      color: var(--ink-subtle);
+      min-height: 1.1em;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      word-break: break-word;
+    }
+
+    .track-album.visible {
+      opacity: 1;
+    }
+
+    /* Optional Inline Preview Bar (Hidden unless valid previewUrl loads) */
+    .preview-bar {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      border-radius: 2px;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    .preview-bar.visible {
+      display: flex;
+      opacity: 1;
+    }
+
+    .preview-thumb {
+      width: 36px;
+      height: 36px;
+      border-radius: 2px;
+      object-fit: cover;
+      flex-shrink: 0;
+      display: none;
+      border: 1px solid var(--border);
+    }
+
+    .preview-thumb.loaded {
+      display: block;
+    }
+
+    .preview-play-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .preview-play-btn:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--ink);
+    }
+
+    .preview-play-btn svg {
+      width: 11px;
+      height: 11px;
+      fill: currentColor;
+    }
+
+    .preview-seek {
+      flex: 1;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .preview-rail {
+      width: 100%;
+      height: 2px;
+      background-color: var(--border-strong);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .preview-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background-color: var(--accent);
+      transition: width 0.1s linear;
+    }
+
+    .preview-time {
+      font-size: 0.65rem;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Utility & Streaming Links Row */
+    .links-row {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      gap: 18px 22px;
+      flex-wrap: wrap;
+    }
+
+    .ext-link {
+      font-size: 0.72rem;
+      letter-spacing: 0.03em;
+      color: var(--ink-muted);
+      padding: 4px 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.18s ease;
+    }
+
+    .ext-link:hover {
+      color: var(--ink);
+    }
+
+    .ext-link-x {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .ext-link-x:hover {
+      color: var(--accent);
+    }
+
+    /* Bottom Action Bar */
+    .action-footer {
+      flex-shrink: 0;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 12px 24px 104px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .action-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-next {
+      flex: 1;
+      height: 48px;
+      padding: 0 24px;
+      border-radius: 2px;
+      background-color: var(--btn-bg);
+      color: var(--btn-ink);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: opacity 0.18s ease, transform 0.12s ease;
+    }
+
+    .btn-next:hover {
+      opacity: 0.88;
+    }
+
+    .btn-next:active {
+      transform: scale(0.99);
+    }
+
+    .btn-next-arrow {
+      display: inline-block;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-next:hover .btn-next-arrow {
+      transform: translateX(3px);
+    }
+
+    .btn-save {
+      height: 48px;
+      padding: 0 18px;
+      border-radius: 2px;
+      border: 1px solid var(--border-strong);
+      background-color: transparent;
+      color: var(--ink-muted);
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      flex-shrink: 0;
+      transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .btn-save:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+      background-color: var(--surface);
+    }
+
+    .btn-save.saved {
+      color: var(--accent);
+      border-color: var(--accent);
+      background-color: var(--surface);
+    }
+
+    .btn-save svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .shortcut-hint {
+      display: none;
+      font-size: 0.64rem;
+      letter-spacing: 0.06em;
+      color: var(--ink-subtle);
+    }
+
+    /* Slide-over Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: var(--backdrop);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+      z-index: 40;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(100vw, 400px);
+      background-color: var(--bg);
+      border-left: 1px solid var(--border);
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-tabs {
+      display: flex;
+      gap: 18px;
+    }
+
+    .drawer-tab {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 4px 0;
+      position: relative;
+      transition: color 0.18s ease;
+    }
+
+    .drawer-tab.active {
+      color: var(--ink);
+    }
+
+    .drawer-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1.5px;
+      background-color: var(--accent);
+    }
+
+    .drawer-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .drawer-action-btn {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      padding: 6px 4px;
+      transition: color 0.18s ease;
+    }
+
+    .drawer-action-btn:hover {
+      color: var(--ink);
+    }
+
+    .drawer-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 0 48px;
+    }
+
+    .drawer-empty {
+      padding: 56px 20px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .drawer-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 20px;
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.15s ease;
+    }
+
+    .drawer-item:hover {
+      background-color: var(--surface);
+    }
+
+    .drawer-item-main {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .drawer-item-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 3px;
+    }
+
+    .drawer-item-sub {
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .drawer-remove {
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      padding: 6px 8px;
+      border-radius: 2px;
+      flex-shrink: 0;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .drawer-remove:hover {
+      color: var(--ink);
+      background-color: var(--surface-hover);
+    }
+
+    /* Desktop Refinements */
+    @media (min-width: 768px) {
+      .masthead {
+        padding: 16px 36px;
+      }
+
+      .genre-bar {
+        padding: 11px 36px;
+        justify-content: center;
+      }
+
+      .stage-wrap {
+        padding: 40px 36px 24px;
+      }
+
+      .editorial-card {
+        padding: 36px 0 40px;
+      }
+
+      .action-footer {
+        padding: 16px 36px 48px;
+      }
+
+      .btn-next {
+        max-width: 280px;
+      }
+
+      .shortcut-hint {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="masthead">
+      <div class="brand">
+        <span class="wordmark">still.</span>
+      </div>
+      <div class="masthead-actions">
+        <button id="openDrawerBtn" class="masthead-btn" type="button">Saved (0)</button>
+        <span class="masthead-sep" aria-hidden="true"></span>
+        <button id="themeToggleBtn" class="masthead-btn" type="button">Noir</button>
+      </div>
+    </header>
+
+    <!-- Genre Filter Strip -->
+    <nav id="genreBar" class="genre-bar" aria-label="Genre filter">
+      <button class="genre-tab active" data-genre="all" type="button">All</button>
+      <button class="genre-tab" data-genre="jp-alt" type="button">JP Alt</button>
+      <button class="genre-tab" data-genre="shoegaze" type="button">Shoegaze</button>
+      <button class="genre-tab" data-genre="post-math" type="button">Post / Math</button>
+      <button class="genre-tab" data-genre="indie-lofi" type="button">Indie / Lo-Fi</button>
+      <button class="genre-tab" data-genre="us-uk" type="button">US / UK</button>
+    </nav>
+
+    <!-- Main Editorial Typography Stage -->
+    <main class="stage-wrap">
+      <article id="editorialCard" class="editorial-card">
+        <div class="meta-row mono">
+          <span id="metaIndex">NO. 001 — 01 / 000</span>
+          <span class="meta-genre">
+            <span class="meta-dot" aria-hidden="true"></span>
+            <span id="metaGenre">JP ALT</span>
+          </span>
+        </div>
+
+        <h1 id="trackTitle" class="track-title">still.</h1>
+        <div id="trackArtist" class="track-artist"></div>
+        <div id="trackAlbum" class="track-album mono"></div>
+
+        <!-- Hidden by default; revealed only if real iTunes previewUrl loads -->
+        <div id="previewBar" class="preview-bar" aria-label="30 second preview player">
+          <img id="previewThumb" class="preview-thumb" alt="" decoding="async" />
+          <button id="playBtn" class="preview-play-btn" type="button" aria-label="Play or pause preview">
+            <svg id="playIcon" viewBox="0 0 16 16" aria-hidden="true">
+              <polygon points="4.5,2.5 13.5,8 4.5,13.5"></polygon>
+            </svg>
+            <svg id="pauseIcon" viewBox="0 0 16 16" aria-hidden="true" style="display: none;">
+              <rect x="3.5" y="2.5" width="3" height="11"></rect>
+              <rect x="9.5" y="2.5" width="3" height="11"></rect>
+            </svg>
+          </button>
+          <div id="previewSeek" class="preview-seek" role="slider" aria-label="Seek preview" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0">
+            <div class="preview-rail">
+              <div id="previewFill" class="preview-fill"></div>
+            </div>
+          </div>
+          <span id="previewTime" class="preview-time mono">0:00 / 0:30</span>
+        </div>
+
+        <div class="links-row mono">
+          <a id="linkYoutube" class="ext-link" href="#" target="_blank" rel="noopener noreferrer">YouTube &#8599;</a>
+          <a id="linkSpotify" class="ext-link" href="#" target="_blank" rel="noopener noreferrer">Spotify &#8599;</a>
+          <a id="linkApple" class="ext-link" href="#" target="_blank" rel="noopener noreferrer">Apple Music &#8599;</a>
+          <a id="linkX" class="ext-link ext-link-x" href="#" target="_blank" rel="noopener noreferrer">Post on X &#8599;</a>
+        </div>
+      </article>
+    </main>
+
+    <!-- Bottom Action Bar -->
+    <footer class="action-footer">
+      <div class="action-row">
+        <button id="nextBtn" class="btn-next" type="button">
+          <span>Next Track</span>
+          <span class="btn-next-arrow" aria-hidden="true">&rarr;</span>
+        </button>
+
+        <button id="saveBtn" class="btn-save" type="button" aria-label="Save track">
+          <svg id="bookmarkOutline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <svg id="bookmarkFilled" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span id="saveLabel">Save</span>
+        </button>
+      </div>
+      <div class="shortcut-hint mono">SPACE / &rarr; : NEXT &nbsp;&middot;&nbsp; S : SAVE &nbsp;&middot;&nbsp; P / K : PREVIEW</div>
+    </footer>
+  </div>
+
+  <!-- Slide-over Drawer (Saved & History) -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="drawer" class="drawer" aria-label="Saved and History">
+    <div class="drawer-header">
+      <div class="drawer-tabs">
+        <button id="tabSaved" class="drawer-tab active" type="button">Saved</button>
+        <button id="tabHistory" class="drawer-tab" type="button">History</button>
+      </div>
+      <div class="drawer-header-actions">
+        <button id="clearDrawerBtn" class="drawer-action-btn" type="button">Clear</button>
+        <button id="closeDrawerBtn" class="drawer-action-btn" type="button">Close</button>
+      </div>
+    </div>
+    <div id="drawerList" class="drawer-list"></div>
+  </aside>
+
+  <audio id="audioEngine" preload="none"></audio>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =======================================================================
+         1. AUDITED PURE ALTERNATIVE ROCK CATALOG (~90% JP / ~10% US-UK)
+         Format: [genreKey, "Artist|Track1;Track2;..."]
+         ======================================================================= */
+      const GENRE_LABELS = {
+        "all": "All",
+        "jp-alt": "JP Alt",
+        "shoegaze": "Shoegaze",
+        "post-math": "Post / Math",
+        "indie-lofi": "Indie / Lo-Fi",
+        "us-uk": "US / UK"
+      };
+
+      const RAW_CATALOG = [
+        // ==================== JP ALT ====================
+        ["jp-alt", "NUMBER GIRL|透明少女;OMOIDE IN MY HEAD;鉄風 鋭くなって;IGGY POP FAN CLUB;NUM-AMI-DABUTZ;遅れてきた少女;桜のダンス;性的少女;水色革命;U-REI;TATTOOあり;転校生;日常に生きる少女;都市彫刻;ウェイ?"],
+        ["jp-alt", "ZAZEN BOYS|HONNOJI;KIMOCHI;COLD BEAT;HIMITSU GIRL'S TOP SECRET;FUREAI;RIFF MAN;DARUMA;Asobi;サイボーグのオバケ;ポテトサラダ"],
+        ["jp-alt", "bloodthirsty butchers|7月;ファウスト;襟が揺れる;開けっ放しの窓;プールサイド;デストロイヤー;散文とブルース;燃える、想い;3月;kocorono;ギタリストを殺さないで;荒野に於ける血の渇き"],
+        ["jp-alt", "eastern youth|青すぎる空;ソンゲントジユウ;沸点36℃;踵鳴る;砂塵の彼方へ;矯正視力〇・六;街の底;夏の日の午後;夜明けの歌;男子畢生危機一髪"],
+        ["jp-alt", "syrup16g|生活;翌日;真空;落堕;Reborn;リアル;天才;神のカルマ;水色の風;パープルムカデ;センチメンタル;負け犬;正常;汚れたいだけ"],
+        ["jp-alt", "ART-SCHOOL|DIVA;シャーロット;スカーレット;FADE TO BLACK;乾いた花;プール;ロリータ・キルズ・ミー;1985;その指で;ウィノナライダー・アンドロイド;BOY MEETS GIRL;夜の子供たち"],
+        ["jp-alt", "ゆらゆら帝国|ゆらゆら帝国で考え中;夜行性の生き物3匹;3×3×3;空洞です;ズックにロック;発光体;貫通;ボーンズ;待ち人;美しい;できない;午前3時の海"],
+        ["jp-alt", "坂本慎太郎|幽霊の気分で;まともがわからない;あなたもロボットになれる;死者より;できれば愛を;好き直せない;物語のように;まだ平気？"],
+        ["jp-alt", "くるり|東京;ばらの花;ワンダーフォーゲル;ワールズエンド・スーパーノヴァ;虹;ハイウェイ;赤い電車;琥珀色の街、上海蟹の朝;宿はなし;ロックンロール;街"],
+        ["jp-alt", "SUPERCAR|cream soda;Lucky;PLANET;STROBOLIGHTS;YUMEGIWA LAST BOY;FAIRWAY;WONDER WORD;WHITE SURF style 5.;Sunday People;Free Your Soul"],
+        ["jp-alt", "フィッシュマンズ|ナイトクルージング;いかれたBaby;ずっと前;ゆらめき IN THE AIR;SEASON;WALKING IN THE RHYTHM;頼りない天使;感謝(驚);LONG SEASON"],
+        ["jp-alt", "銀杏BOYZ|BABY BABY;夢で逢えたら;銀河鉄道の夜;駆け抜けて性春;ぽあだむ;援助交際;なんとなく僕たちは大人になるんだ;あいどんわなだい;骨;恋は永遠"],
+        ["jp-alt", "相対性理論|LOVEずっきゅん;地獄先生;スマトラ警備隊;シフォン主義;品川ナンバー;ミス・パラレルワールド;チャイナアドバイス;バーモント・キッス;気になるあの娘;FLASHBACK"],
+        ["jp-alt", "羊文学|1999;あいまいでいいよ;砂漠のきみへ;光るとき;マヨイガ;OOPARTS;踊らない;ロマンス;天国;more than words;人間だった;恋なんて"],
+        ["jp-alt", "リーガルリリー|リッケンバッカー;蛍狩り;1997;トランジスタラジオ;はしるこども;アルケミラ;ぶらんこ;東京;魔女"],
+        ["jp-alt", "カネコアヤノ|抱擁;カウボーイ;アーケード;愛のままを;爛漫;祝日;恋しい日々;光の方へ;退屈な日々;腕の中でしか眠れない猫のように;わたしたちへ"],
+        ["jp-alt", "betcover!!|NOBORU;告白;超人;回転・天使;幽霊;鉄に生まれたら;島;翔けろ;イカとタコ;バーチャル性交"],
+        ["jp-alt", "踊ってばかりの国|東京;君を思う;悪魔の子供;それで幸せ;サイケデリアマン;ghost;ニーチェ;踊ってばかりの国;光の中に;あなたはサイコパス"],
+        ["jp-alt", "GEZAN|東京;忘炎;絶対無敵;萃点;誅;赤い目;DNA;証明;狂"],
+        ["jp-alt", "andymori|1984;すごい速さ;ベンガルトラとウィスキー;革命;クラブナイト;投げKISSをあげるよ;都会を走る猫;兄弟;ユートピア;それでも夜は星を連れて"],
+        ["jp-alt", "ハヌマーン|猿の学生;妖怪ディスコ;幸福のしっぽ;ワールドワイド・ボクシング;トラベルプランナー;アナーキー・イン・ザ・1K;若者のすべて"],
+        ["jp-alt", "Laura day romance|well well;書きたい;fever;sweet vertigo;wake up call;透明;転校生;Young life"],
+        ["jp-alt", "THE NOVEMBERS|こわれる;Misstopia;今日も生きたね;鉄の夢;黒い虹;Xeno;BAD DREAM"],
+        ["jp-alt", "People In The Box|旧市街;聖者たち;気球;ニムロッド;翻訳機;月曜日/無菌室;土曜日/待合室;球体;完璧な庭"],
+        ["jp-alt", "OGRE YOU ASSHOLE|ピンホール;ヘッドライト;バランス;フラッグ;ロープ;ムダがないって素晴らしい;見えないルール;朝"],
+        ["jp-alt", "BURGER NUDS|ミナソコ;鋼鉄の朝;自己暗示の日;エコー;冷たい水"],
+        ["jp-alt", "PK shampoo|京都線;奇跡;夜間通用口;神崎川;星;白紙委任状"],
+
+        // ==================== SHOEGAZE ====================
+        ["shoegaze", "kurayamisaka|farewell;theme;metro;evergreens;jitensha;last dance;sekai no owari"],
+        ["shoegaze", "きのこ帝国|クロノスタシス;海と花束;ユーリカ;東京;退屈しのぎ;明日にはすべてが終わるとして;ヴァージン・スーサイド;国道スロープ;ミュージシャン;夜の鷹;怪獣の腕のなか;WHIRLPOOL"],
+        ["shoegaze", "宇宙ネコ子|ただいま。;びりーぶ;日常;ガラスの瞳;君のように生きれたら;Parks;オンライン・ラブ;Summer"],
+        ["shoegaze", "揺らぎ|Night is Young;Horizon;Sunlight;bedside;Unreachable;Soon;While My Hands Are Still Warm"],
+        ["shoegaze", "17歳とベルリンの壁|終日;プリズム;幻影;加速する世界;透明な少女;反射;蒼い部屋"],
+        ["shoegaze", "For Tracy Hyde|Floor;Underwater Girl;Snooze;Chewing Gum Weekend;Out Of The Blue;Theme for First Love;Just Another Day"],
+        ["shoegaze", "Luby Sparks|Thursday;One Last Girl;Tangerine;Pop. 1979;Honey;Depression"],
+        ["shoegaze", "Pasteboard|Squall;Breakbeats;Flipper;Cacao;Shoe-Gazer"],
+        ["shoegaze", "COALTAR OF THE DEEPERS|DIYLAND;THE VISITORS;AOI;SUMMER GAZER '92;KILLING AN ARAB;DEAR FUTURE;WATERBIRD;SUBMERGE"],
+        ["shoegaze", "東京酒吐座|japan shoegazer as only one;silent scream;Bright;12.16;4am"],
+        ["shoegaze", "honeydip|GROOVY GOD;SUMMER'S GONE;STARLIGHT;PLANETARIUM"],
+        ["shoegaze", "死んだ僕の彼女|yume no naka de;8月の終わり;はじめてのうた;Sweet Days and Her Last Kiss;少女の秘密"],
+        ["shoegaze", "溶けない名前|制服を脱いで;少女の祈り;夕暮れの街"],
+        ["shoegaze", "くだらない1日|やるせない;ぼくのすべて;記憶"],
+        ["shoegaze", "Luminous Orange|Walkblind;Drop You Vivid Colours;Untold"],
+
+        // ==================== POST / MATH ====================
+        ["post-math", "toe|グッドバイ;孤独の発明;むこう岸が視る夢;Two Moons;エソテリック;Tremolo+Delay;C;ラストナイト;すべてをここに;After Image;8.6"],
+        ["post-math", "tricot|おちゃんせんすぅす;爆裂パニエさん;POOL;99.974℃;庭;メロンソーダ;節約家;18,19;悪戯;ひとやすみ;餌にもなれない"],
+        ["post-math", "凛として時雨|Telecastic fake show;DISCO FLIGHT;JPOP Xfile;想像のSecurity;感覚UFO;nakano kill you;unravel;I was music;Sadistic Summer;a 7days wonder;傍観"],
+        ["post-math", "LITE|Infinite Mirror;Ghost Dance;Ef;Bond;Echolocation;Blizzard;D;Contemporary Disease"],
+        ["post-math", "mouse on the keys|最後の晩餐;spectres de mouse;記憶の定着;soil;leviathan;earache"],
+        ["post-math", "te'|『言葉』の不在がもたらす『意味』の過剰と、それに伴う『理解』の喪失。;音の中の『痙攣』的現象と、それに伴う『快楽』の追求。;夢は『現実』を侵食し、やがて『覚醒』という名の悪夢へと変わる。"],
+        ["post-math", "MONO|Ashes in the Snow;Halcyon (Beautiful Days);Pure as Snow (Trails of the Winter Storm);Dream Odyssey;Everlasting Light;Com(?)"],
+        ["post-math", "envy|A Warm Room;Scene;Left Hand;Farewell to Words;Footsteps in the Distance;Worn Heels and the Hands We Hold"],
+        ["post-math", "Boris|Farewell;Pink;Statement;Korosu;Naki Kyoku;Flood III"],
+        ["post-math", "the cabs|二月の兵隊;あなたのことをおしえて;地図;すべて叫んだ;僕たちの失敗;ラズベリー;キェルツェの螺旋"],
+        ["post-math", "downy|無題;曦;3月;葵;凍る花;象牙の塔"],
+        ["post-math", "宇宙コンビニ|8films;体温;成仏;EverythingChanges;それがすべてさ"],
+        ["post-math", "Nuito|NeKoMaJiN vs;Lo-Fi-Sci-Fi;Inner-Outer"],
+        ["post-math", "mudy on the 昨晩|YOUTH;2000;ヒズミ;A.M.4:00"],
+        ["post-math", "the band apart|Eric.W;higher;Coral Reef;夜の向こうへ;K.and his bike;I love you Wasted Junks & Greens;38月62日"],
+
+        // ==================== INDIE / LO-FI ====================
+        ["indie-lofi", "ミツメ|煙突;あこがれ;エスパー;漂う船;忘れる;タイムマシン;霧の中;せめて眠るまえに;ディレイ;睡魔;fly me to the mars"],
+        ["indie-lofi", "笹川真生|食虫植物;あかいいと;異邦人;うろんなひと;官能と飽食;そこにいる;美しい顔;わたしはまちがい"],
+        ["indie-lofi", "文藝天国|破壊的価値創造;宿命論と確率論;夢の香りのする朝に。;ゴールデン・ドロップ;メタンハイドレート;フィルムカメラ;緑の少女"],
+        ["indie-lofi", "Homecomings|HURTS;Cakes;Smoke;Songbirds;PLAY YARD SYMPHONY;Hull Down;Moving Day Part 2"],
+        ["indie-lofi", "青葉市子|いきのこり●ぼくら;機械仕掛乃宇宙;月の丘;Porcelain;私の鳥;サーカスナイト;太陽さん;Seabed Eden"],
+        ["indie-lofi", "空気公団|レモンを買おう;旅をしませんか;紛れて誰を言え;窓辺;優しさ;休日;きれいなもの"],
+        ["indie-lofi", "君島大空|遠視のコントラルト;午後の反射光;笑止;散瞳;19℃;沈む体;都合"],
+        ["indie-lofi", "崎山蒼志|五月雨;國;夏至;嘘じゃない;燈;Samidare;潜水"],
+        ["indie-lofi", "Lamp|恋人へ;ゆめうつつ;6号室;八月の詩情;ひろがるなみだ;二十歳の恋;さち子"],
+        ["indie-lofi", "ペトロールズ|雨;ホロウェイ;燃料;アンバー;Profile;表現;闖入者"],
+        ["indie-lofi", "折坂悠太|坂道;朝顔;逢引;炎;鶫;芍薬;悪魔"],
+        ["indie-lofi", "家主|生活の礎;近づく;路地;NFP;ぜんまいじかけ;カメラ"],
+        ["indie-lofi", "DYGL|Let's Get Into Your Car;Waste of Time;Bad Kicks;Come Together;Don't Know Where It Is"],
+        ["indie-lofi", "Yogee New Waves|Climax Night;Like Sixteen Candles;Fantasic Show;Sayonara Amerikano;Bluemin' Days"],
+        ["indie-lofi", "Tempalay|革命前夜;どうしよう;そなちね;大東京万博;あびばのんのん;新世代"],
+        ["indie-lofi", "柴田聡子|後悔;ゆべし先輩;雑感;結婚しました;ぼくめつ;涙"],
+        ["indie-lofi", "シャムキャッツ|AFTER HOURS;渚;MODELS;GIRL AT THE BUS STOP;洗濯機"],
+        ["indie-lofi", "スカート|静かな夜がいい;ストーリー;駆ける;視界良好;ランプトン"],
+        ["indie-lofi", "cero|Summer Soul;Orphans;魚の骨 鳥の羽根;街の報せ;わたしのすがた"],
+        ["indie-lofi", "幽体コミュニケーションズ|ショートショート;ミュウ;巡礼;旅する海"],
+
+        // ==================== US / UK (~10%) ====================
+        ["us-uk", "Radiohead|Paranoid Android;Let Down;No Surprises;Everything In Its Right Place;Weird Fishes/Arpeggi;Jigsaw Falling Into Place;Karma Police;Fake Plastic Trees"],
+        ["us-uk", "Nirvana|Smells Like Teen Spirit;Come As You Are;Lithium;In Bloom;Heart-Shaped Box;All Apologies"],
+        ["us-uk", "Pixies|Where Is My Mind?;Debaser;Here Comes Your Man;Gigantic;Monkey Gone to Heaven"],
+        ["us-uk", "Sonic Youth|Teen Age Riot;Kool Thing;Superstar;Incinerate;Bull in the Heather"],
+        ["us-uk", "My Bloody Valentine|Only Shallow;When You Sleep;Sometimes;To Here Knows When"],
+        ["us-uk", "Slowdive|Alison;When the Sun Hits;Sugar for the Pill;Souvlaki Space Station"],
+        ["us-uk", "Ride|Vapour Trail;Leave Them All Behind;Twisterella"],
+        ["us-uk", "American Football|Never Meant;Honestly?;The Summer Ends"],
+        ["us-uk", "The Smiths|There Is a Light That Never Goes Out;This Charming Man;How Soon Is Now?"],
+        ["us-uk", "Pavement|Gold Soundz;Cut Your Hair;Harness Your Hopes"],
+        ["us-uk", "Dinosaur Jr.|Feel the Pain;Freak Scene;Start Choppin"],
+        ["us-uk", "The Strokes|Last Nite;Reptilia;Someday;Hard to Explain"]
+      ];
+
+      // Parse compact catalog into flat track objects with sequential index numbers
+      const CATALOG = [];
+      let seqId = 1;
+      RAW_CATALOG.forEach(function (entry) {
+        const genre = entry[0];
+        const splitIdx = entry[1].indexOf("|");
+        if (splitIdx === -1) return;
+        const artist = entry[1].slice(0, splitIdx).trim();
+        const songs = entry[1].slice(splitIdx + 1).split(";");
+        songs.forEach(function (rawTitle) {
+          const title = rawTitle.trim();
+          if (!title) return;
+          CATALOG.push({
+            id: "still_" + seqId,
+            num: seqId,
+            artist: artist,
+            title: title,
+            genre: genre
+          });
+          seqId += 1;
+        });
+      });
+
+      /* =======================================================================
+         2. STATE & STORAGE
+         ======================================================================= */
+      const STORAGE_SAVED = "still_saved_v12";
+      const STORAGE_HISTORY = "still_history_v12";
+      const STORAGE_THEME = "still_theme_v12";
+      const API_TIMEOUT_MS = 2500;
+
+      const genreDecks = {};
+      const itunesCache = new Map();
+
+      const state = {
+        genre: "all",
+        currentTrack: null,
+        savedTracks: [],
+        historyTracks: [],
+        drawerTab: "saved",
+        renderSeq: 0
+      };
+
+      const audio = document.getElementById("audioEngine");
+
+      function loadStorage() {
+        try {
+          const rawSaved = localStorage.getItem(STORAGE_SAVED);
+          if (rawSaved) {
+            const parsed = JSON.parse(rawSaved);
+            if (Array.isArray(parsed)) state.savedTracks = parsed;
+          }
+          const rawHistory = localStorage.getItem(STORAGE_HISTORY);
+          if (rawHistory) {
+            const parsedH = JSON.parse(rawHistory);
+            if (Array.isArray(parsedH)) state.historyTracks = parsedH;
+          }
+          const savedTheme = localStorage.getItem(STORAGE_THEME);
+          if (savedTheme === "paper" || savedTheme === "noir") {
+            applyTheme(savedTheme, false);
+          }
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      }
+
+      function persistSaved() {
+        try { localStorage.setItem(STORAGE_SAVED, JSON.stringify(state.savedTracks)); } catch (e) {}
+      }
+
+      function persistHistory() {
+        try { localStorage.setItem(STORAGE_HISTORY, JSON.stringify(state.historyTracks)); } catch (e) {}
+      }
+
+      /* =======================================================================
+         3. FISHER-YATES NON-REPEATING SHUFFLE DECKS PER GENRE
+         ======================================================================= */
+      function fisherYatesShuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function getDeck(genre) {
+        if (!genreDecks[genre]) {
+          const pool = genre === "all"
+            ? CATALOG
+            : CATALOG.filter(function (t) { return t.genre === genre; });
+          const list = pool.length > 0 ? pool : CATALOG;
+          genreDecks[genre] = {
+            items: fisherYatesShuffle(list),
+            cursor: 0,
+            total: list.length
+          };
+        }
+        return genreDecks[genre];
+      }
+
+      function drawNextTrack(genre) {
+        const deck = getDeck(genre);
+        if (deck.cursor >= deck.items.length) {
+          const lastId = state.currentTrack ? state.currentTrack.id : null;
+          deck.items = fisherYatesShuffle(deck.items);
+          if (deck.items.length > 1 && deck.items[0].id === lastId) {
+            const swap = deck.items[0];
+            deck.items[0] = deck.items[1];
+            deck.items[1] = swap;
+          }
+          deck.cursor = 0;
+        }
+        const track = Object.assign({}, deck.items[deck.cursor]);
+        deck.cursor += 1;
+        track.deckPosition = deck.cursor;
+        track.deckTotal = deck.total;
+        return track;
+      }
+
+      /* =======================================================================
+         4. PROGRESSIVE ITUNES SEARCH API (fetch 2.5s timeout -> JSONP fallback)
+         ======================================================================= */
+      function parseItunesResponse(data) {
+        if (!data || !Array.isArray(data.results) || data.results.length === 0) return null;
+        const match = data.results[0];
+        const year = match.releaseDate ? String(match.releaseDate).slice(0, 4) : "";
+        return {
+          artwork: match.artworkUrl100 || "",
+          previewUrl: match.previewUrl || "",
+          album: match.collectionName || "",
+          year: year,
+          appleUrl: match.trackViewUrl || ""
+        };
+      }
+
+      function fetchViaJsonp(url) {
+        return new Promise(function (resolve) {
+          const cbName = "__still_cb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+          let settled = false;
+          const script = document.createElement("script");
+
+          function cleanup() {
+            if (script.parentNode) script.parentNode.removeChild(script);
+            try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+          }
+
+          const timer = setTimeout(function () {
+            if (!settled) {
+              settled = true;
+              cleanup();
+              resolve(null);
+            }
+          }, API_TIMEOUT_MS);
+
+          window[cbName] = function (data) {
+            if (!settled) {
+              settled = true;
+              clearTimeout(timer);
+              cleanup();
+              resolve(parseItunesResponse(data));
+            }
+          };
+
+          script.onerror = function () {
+            if (!settled) {
+              settled = true;
+              clearTimeout(timer);
+              cleanup();
+              resolve(null);
+            }
+          };
+
+          script.src = url + "&callback=" + cbName;
+          document.head.appendChild(script);
+        });
+      }
+
+      async function fetchTrackMedia(track) {
+        if (itunesCache.has(track.id)) return itunesCache.get(track.id);
+
+        const query = track.artist + " " + track.title;
+        const url = "https://itunes.apple.com/search?term=" +
+          encodeURIComponent(query) +
+          "&media=music&entity=song&limit=5&country=JP";
+
+        const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timer = setTimeout(function () {
+          if (controller) controller.abort();
+        }, API_TIMEOUT_MS);
+
+        try {
+          const res = await fetch(url, controller ? { signal: controller.signal } : undefined);
+          clearTimeout(timer);
+          if (res.ok) {
+            const data = await res.json();
+            const media = parseItunesResponse(data);
+            itunesCache.set(track.id, media);
+            return media;
+          }
+        } catch (err) {
+          clearTimeout(timer);
+        }
+
+        const jsonpMedia = await fetchViaJsonp(url);
+        itunesCache.set(track.id, jsonpMedia);
+        return jsonpMedia;
+      }
+
+      /* =======================================================================
+         5. OPTIONAL INLINE AUDIO PREVIEW PLAYER
+         ======================================================================= */
+      function formatTime(sec) {
+        if (!isFinite(sec) || sec < 0) return "0:00";
+        const s = Math.floor(sec);
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return m + ":" + String(r).padStart(2, "0");
+      }
+
+      function updatePlayIcon(isPlaying) {
+        document.getElementById("playIcon").style.display = isPlaying ? "none" : "block";
+        document.getElementById("pauseIcon").style.display = isPlaying ? "block" : "none";
+      }
+
+      function hidePreviewPlayer() {
+        audio.pause();
+        audio.removeAttribute("src");
+        audio.load();
+        updatePlayIcon(false);
+        document.getElementById("previewBar").classList.remove("visible");
+        document.getElementById("previewFill").style.width = "0%";
+        document.getElementById("previewTime").textContent = "0:00 / 0:30";
+        const thumb = document.getElementById("previewThumb");
+        thumb.classList.remove("loaded");
+        thumb.removeAttribute("src");
+      }
+
+      function togglePlay() {
+        if (!audio.src) return;
+        if (audio.paused) {
+          audio.play().catch(function () { updatePlayIcon(false); });
+        } else {
+          audio.pause();
+        }
+      }
+
+      audio.addEventListener("play", function () { updatePlayIcon(true); });
+      audio.addEventListener("pause", function () { updatePlayIcon(false); });
+      audio.addEventListener("ended", function () {
+        updatePlayIcon(false);
+        document.getElementById("previewFill").style.width = "0%";
+        document.getElementById("previewTime").textContent = "0:00 / 0:30";
+      });
+      audio.addEventListener("timeupdate", function () {
+        const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 30;
+        const pct = Math.min(100, (audio.currentTime / dur) * 100);
+        document.getElementById("previewFill").style.width = pct + "%";
+        document.getElementById("previewTime").textContent = formatTime(audio.currentTime) + " / " + formatTime(dur);
+      });
+
+      document.getElementById("previewSeek").addEventListener("click", function (e) {
+        if (!audio.src) return;
+        const rect = this.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 30;
+        audio.currentTime = ratio * dur;
+      });
+
+      /* =======================================================================
+         6. RENDERING WITH SMOOTH TYPOGRAPHY TRANSITION
+         ======================================================================= */
+      function isTrackSaved(id) {
+        return state.savedTracks.some(function (t) { return t.id === id; });
+      }
+
+      function updateSavedButtons() {
+        document.getElementById("openDrawerBtn").textContent = "Saved (" + state.savedTracks.length + ")";
+        const saveBtn = document.getElementById("saveBtn");
+        const saved = Boolean(state.currentTrack && isTrackSaved(state.currentTrack.id));
+        saveBtn.classList.toggle("saved", saved);
+        document.getElementById("bookmarkOutline").style.display = saved ? "none" : "block";
+        document.getElementById("bookmarkFilled").style.display = saved ? "block" : "none";
+        document.getElementById("saveLabel").textContent = saved ? "Saved" : "Save";
+      }
+
+      function addToHistory(track) {
+        state.historyTracks = state.historyTracks.filter(function (t) { return t.id !== track.id; });
+        state.historyTracks.unshift({
+          id: track.id,
+          num: track.num,
+          artist: track.artist,
+          title: track.title,
+          genre: track.genre
+        });
+        if (state.historyTracks.length > 150) state.historyTracks.length = 150;
+        persistHistory();
+      }
+
+      function applyTrackToDOM(track, pushHistory) {
+        state.currentTrack = track;
+        const seq = ++state.renderSeq;
+        const genreLabel = GENRE_LABELS[track.genre] || track.genre;
+
+        if (pushHistory !== false) addToHistory(track);
+
+        const deck = getDeck(state.genre);
+        const pos = track.deckPosition || deck.cursor || 1;
+        const total = track.deckTotal || deck.total;
+        const trackNum = track.num || pos;
+        const padNo = String(trackNum).padStart(3, "0");
+        const padPos = String(pos).padStart(2, "0");
+
+        document.getElementById("metaIndex").textContent = "NO. " + padNo + " — " + padPos + " / " + total;
+        document.getElementById("metaGenre").textContent = genreLabel;
+        document.getElementById("trackTitle").textContent = track.title;
+        document.getElementById("trackArtist").textContent = track.artist;
+
+        const albumEl = document.getElementById("trackAlbum");
+        albumEl.textContent = "";
+        albumEl.classList.remove("visible");
+
+        const q = encodeURIComponent(track.artist + " " + track.title);
+        document.getElementById("linkYoutube").href = "https://www.youtube.com/results?search_query=" + q;
+        document.getElementById("linkSpotify").href = "https://open.spotify.com/search/" + q;
+        document.getElementById("linkApple").href = "https://music.apple.com/jp/search?term=" + q;
+
+        // Pre-filled X (Twitter) intent URL with automatic hosted site URL
+        const tweetText = "still. — 「" + track.title + "」 / " + track.artist + "\n#still_alt";
+        const pageUrl = window.location.protocol && window.location.protocol.startsWith("http")
+          ? window.location.origin + window.location.pathname
+          : "";
+        const urlParam = pageUrl ? "&url=" + encodeURIComponent(pageUrl) : "";
+        document.getElementById("linkX").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(tweetText) + urlParam;
+
+        hidePreviewPlayer();
+        updateSavedButtons();
+
+        // Silent background fetch for optional album/year & real preview audio
+        fetchTrackMedia(track).then(function (media) {
+          if (seq !== state.renderSeq || !media) return;
+
+          if (media.album || media.year) {
+            const parts = [];
+            if (media.album) parts.push(media.album);
+            if (media.year) parts.push(media.year);
+            albumEl.textContent = parts.join(" · ");
+            albumEl.classList.add("visible");
+          }
+
+          if (media.previewUrl) {
+            audio.src = media.previewUrl;
+            document.getElementById("previewBar").classList.add("visible");
+            if (media.artwork) {
+              const thumb = document.getElementById("previewThumb");
+              thumb.onload = function () {
+                if (seq === state.renderSeq) thumb.classList.add("loaded");
+              };
+              thumb.src = media.artwork;
+            }
+          }
+
+          if (media.appleUrl) {
+            document.getElementById("linkApple").href = media.appleUrl;
+          }
+        });
+      }
+
+      let transitionTimer = null;
+      function renderTrack(track, pushHistory, animate) {
+        const card = document.getElementById("editorialCard");
+        if (!animate) {
+          applyTrackToDOM(track, pushHistory);
+          return;
+        }
+        if (transitionTimer) clearTimeout(transitionTimer);
+        card.classList.add("is-switching");
+        transitionTimer = setTimeout(function () {
+          applyTrackToDOM(track, pushHistory);
+          requestAnimationFrame(function () {
+            card.classList.remove("is-switching");
+          });
+        }, 140);
+      }
+
+      /* =======================================================================
+         7. SLIDE-OVER DRAWER (SAVED & HISTORY)
+         ======================================================================= */
+      function renderDrawerList() {
+        const container = document.getElementById("drawerList");
+        const items = state.drawerTab === "saved" ? state.savedTracks : state.historyTracks;
+
+        document.getElementById("tabSaved").classList.toggle("active", state.drawerTab === "saved");
+        document.getElementById("tabHistory").classList.toggle("active", state.drawerTab === "history");
+        document.getElementById("clearDrawerBtn").style.display = items.length > 0 ? "inline-block" : "none";
+
+        container.innerHTML = "";
+        if (items.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "drawer-empty";
+          empty.textContent = state.drawerTab === "saved" ? "No saved tracks yet." : "No listening history yet.";
+          container.appendChild(empty);
+          return;
+        }
+
+        items.forEach(function (item) {
+          const row = document.createElement("div");
+          row.className = "drawer-item";
+
+          const mainBtn = document.createElement("button");
+          mainBtn.type = "button";
+          mainBtn.className = "drawer-item-main";
+          mainBtn.addEventListener("click", function () {
+            renderTrack(item, false, true);
+            closeDrawer();
+          });
+
+          const titleEl = document.createElement("div");
+          titleEl.className = "drawer-item-title";
+          titleEl.textContent = item.title;
+
+          const subEl = document.createElement("div");
+          subEl.className = "drawer-item-sub";
+          subEl.textContent = item.artist + " · " + (GENRE_LABELS[item.genre] || item.genre);
+
+          mainBtn.appendChild(titleEl);
+          mainBtn.appendChild(subEl);
+          row.appendChild(mainBtn);
+
+          const rmBtn = document.createElement("button");
+          rmBtn.type = "button";
+          rmBtn.className = "drawer-remove";
+          rmBtn.textContent = "Remove";
+          rmBtn.addEventListener("click", function () {
+            if (state.drawerTab === "saved") {
+              state.savedTracks = state.savedTracks.filter(function (t) { return t.id !== item.id; });
+              persistSaved();
+              updateSavedButtons();
+            } else {
+              state.historyTracks = state.historyTracks.filter(function (t) { return t.id !== item.id; });
+              persistHistory();
+            }
+            renderDrawerList();
+          });
+          row.appendChild(rmBtn);
+
+          container.appendChild(row);
+        });
+      }
+
+      function openDrawer() {
+        renderDrawerList();
+        document.getElementById("drawerBackdrop").classList.add("open");
+        document.getElementById("drawer").classList.add("open");
+      }
+
+      function closeDrawer() {
+        document.getElementById("drawerBackdrop").classList.remove("open");
+        document.getElementById("drawer").classList.remove("open");
+      }
+
+      function toggleSaveCurrent() {
+        if (!state.currentTrack) return;
+        if (isTrackSaved(state.currentTrack.id)) {
+          state.savedTracks = state.savedTracks.filter(function (t) { return t.id !== state.currentTrack.id; });
+        } else {
+          state.savedTracks.unshift({
+            id: state.currentTrack.id,
+            num: state.currentTrack.num,
+            artist: state.currentTrack.artist,
+            title: state.currentTrack.title,
+            genre: state.currentTrack.genre
+          });
+        }
+        persistSaved();
+        updateSavedButtons();
+      }
+
+      /* =======================================================================
+         8. THEME TOGGLE & EVENT LISTENERS
+         ======================================================================= */
+      function applyTheme(theme, persist) {
+        document.documentElement.setAttribute("data-theme", theme);
+        document.getElementById("themeToggleBtn").textContent = theme === "paper" ? "Noir" : "Paper";
+        if (persist !== false) {
+          try { localStorage.setItem(STORAGE_THEME, theme); } catch (e) {}
+        }
+      }
+
+      document.getElementById("themeToggleBtn").addEventListener("click", function () {
+        const current = document.documentElement.getAttribute("data-theme") || "paper";
+        applyTheme(current === "paper" ? "noir" : "paper", true);
+      });
+
+      document.getElementById("genreBar").addEventListener("click", function (e) {
+        const btn = e.target.closest(".genre-tab");
+        if (!btn) return;
+        const genre = btn.getAttribute("data-genre");
+        if (!genre || genre === state.genre) return;
+
+        state.genre = genre;
+        document.querySelectorAll(".genre-tab").forEach(function (el) {
+          el.classList.toggle("active", el.getAttribute("data-genre") === genre);
+        });
+        renderTrack(drawNextTrack(genre), true, true);
+      });
+
+      document.getElementById("nextBtn").addEventListener("click", function () {
+        renderTrack(drawNextTrack(state.genre), true, true);
+      });
+
+      document.getElementById("saveBtn").addEventListener("click", toggleSaveCurrent);
+      document.getElementById("playBtn").addEventListener("click", togglePlay);
+      document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
+      document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+      document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
+
+      document.getElementById("clearDrawerBtn").addEventListener("click", function () {
+        if (state.drawerTab === "saved") {
+          state.savedTracks = [];
+          persistSaved();
+          updateSavedButtons();
+        } else {
+          state.historyTracks = [];
+          persistHistory();
+        }
+        renderDrawerList();
+      });
+
+      document.getElementById("tabSaved").addEventListener("click", function () {
+        state.drawerTab = "saved";
+        renderDrawerList();
+      });
+
+      document.getElementById("tabHistory").addEventListener("click", function () {
+        state.drawerTab = "history";
+        renderDrawerList();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea") return;
+
+        if (e.code === "Space" || e.code === "ArrowRight") {
+          e.preventDefault();
+          renderTrack(drawNextTrack(state.genre), true, true);
+        } else if (e.key === "p" || e.key === "P" || e.key === "k" || e.key === "K") {
+          togglePlay();
+        } else if (e.key === "s" || e.key === "S") {
+          toggleSaveCurrent();
+        } else if (e.key === "Escape") {
+          closeDrawer();
+        }
+      });
+
+      // Instant startup
+      loadStorage();
+      renderTrack(drawNextTrack("all"), true, false);
+    })();
+  </script>
+</body>
+</html>
