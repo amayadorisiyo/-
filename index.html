@@ -12,9 +12,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* =========================================================================
-       THEME TOKENS (PAPER / NOIR)
-       ========================================================================= */
     :root,
     [data-theme="paper"] {
       --bg: #F3F0E8;
@@ -755,7 +752,7 @@
         <div id="trackArtist" class="track-artist"></div>
         <div id="trackAlbum" class="track-album mono"></div>
 
-        <!-- Inline 30-second iTunes Preview Bar (hidden until valid previewUrl resolves) -->
+        <!-- Hidden by default; revealed only if real iTunes previewUrl loads -->
         <div id="previewBar" class="preview-bar" aria-label="30 second preview player">
           <img id="previewThumb" class="preview-thumb" alt="" decoding="async" />
           <button id="playBtn" class="preview-play-btn" type="button" aria-label="Play or pause preview">
@@ -841,6 +838,55 @@
         "us-uk": "US / UK"
       };
 
+      const ARTIST_ALIASES = {
+        "ゆらゆら帝国": ["Yura Yura Teikoku"],
+        "坂本慎太郎": ["Shintaro Sakamoto"],
+        "くるり": ["Quruli"],
+        "フィッシュマンズ": ["Fishmans"],
+        "銀杏BOYZ": ["Ging Nang Boyz"],
+        "相対性理論": ["Soutaiseiriron"],
+        "羊文学": ["Hitsujibungaku"],
+        "リーガルリリー": ["Regal Lily"],
+        "カネコアヤノ": ["Ayano Kaneko"],
+        "踊ってばかりの国": ["Odotte Bakari no Kuni"],
+        "ハヌマーン": ["Hanuman"],
+        "ブランデー戦記": ["Brandy Senki"],
+        "鉄風東京": ["Teppu Tokyo"],
+        "ドミコ": ["domico"],
+        "きのこ帝国": ["Kinoko Teikoku"],
+        "宇宙ネコ子": ["Uchu Nekoko"],
+        "揺らぎ": ["Yuragi"],
+        "17歳とベルリンの壁": ["17 Sai to Berlin no Kabe"],
+        "東京酒吐座": ["Tokyo Shoegazer"],
+        "死んだ僕の彼女": ["my dead girl friend"],
+        "溶けない名前": ["Tokenai Namae"],
+        "くだらない1日": ["Kudaranai 1nichi"],
+        "エイプリルブルー": ["AprilBlue"],
+        "雪国": ["Yukiguni"],
+        "凛として時雨": ["Ling tosite sigure"],
+        "宇宙コンビニ": ["Uchu Conbini"],
+        "ハイスイノナサ": ["haisuinonasa"],
+        "ミツメ": ["mitsume"],
+        "笹川真生": ["Mao Sasagawa"],
+        "文藝天国": ["Bungei Tengoku"],
+        "青葉市子": ["Ichiko Aoba"],
+        "空気公団": ["Kukikodan"],
+        "君島大空": ["Ohzora Kimishima"],
+        "崎山蒼志": ["Soushi Sakiyama"],
+        "ペトロールズ": ["Petrolz"],
+        "折坂悠太": ["Yuta Orisaka"],
+        "家主": ["Yanushi"],
+        "柴田聡子": ["Satoko Shibata"],
+        "シャムキャッツ": ["Siamese Cats"],
+        "スカート": ["Skirt"],
+        "幽体コミュニケーションズ": ["Yutai Communications"],
+        "トリプルファイヤー": ["Triple Fire"],
+        "森は生きている": ["Mori wa Ikiteiru"],
+        "田中ヤコブ": ["Jacob Tanaka"],
+        "ゆうらん船": ["Yuransen"],
+        "キセル": ["Kicell"]
+      };
+
       const RAW_CATALOG = [
         // ==================== JP ALT ====================
         ["jp-alt", "NUMBER GIRL|透明少女;OMOIDE IN MY HEAD;鉄風 鋭くなって;IGGY POP FAN CLUB;NUM-AMI-DABUTZ;遅れてきた少女;桜のダンス;性的少女;水色革命;U-REI;TATTOOあり;転校生;日常に生きる少女;都市彫刻;ウェイ?;タッチ;TRAMPOLINE GIRL;ZEGEN VS UNDERCOVER;DESTRUCTION BABY;YOUNG GIRL SEVENTEEN SEXUALLY KNOWING"],
@@ -872,16 +918,16 @@
         ["jp-alt", "OGRE YOU ASSHOLE|ピンホール;ヘッドライト;バランス;フラッグ;ロープ;ムダがないって素晴らしい;見えないルール;朝;アドバンテージ;タニシ;夜の船;ペーパークラフト"],
         ["jp-alt", "BURGER NUDS|ミナソコ;鋼鉄の朝;自己暗示の日;エコー;冷たい水;ANALYZE;逆光;草の花;タネリ"],
         ["jp-alt", "PK shampoo|京都線;奇跡;夜間通用口;神崎川;星;白紙委任状;市営地下鉄;君の秘密になりたい;星をみるひと;S区宗教音楽公論"],
-        ["jp-alt", "the pillows|Funny Bunny;ハイブリッド レインボウ;ストレンジ カメレオン;Ride on shooting star;LITTLE BUSTERS;LAST DINOSAUR;カーニバル;アナザーモーニング;スケアクロウ"],
-        ["jp-alt", "LOSTAGE|手紙;NEVERLAND;SURRENDER;GOOD LUCK;コンクリート;Flowers;ひかりのまち;TOBACCO;BLUE"],
-        ["jp-alt", "MO'SOME TONEBENDER|Future is NOW;GREEN & GOLD;ペチカ;ロッキンルーラ;Big-S;Shining"],
-        ["jp-alt", "toddle|chase it;the shimmer;Vacantly;branch;step on it;Recollection"],
-        ["jp-alt", "54-71|beybey;ugly;clown;ceiling;45"],
-        ["jp-alt", "w.o.d.|1994;バニラ・スカイ;STARS;オレンジ;Fullface;丸い真理を蹴り上げて、マリー。"],
-        ["jp-alt", "ドミコ|こんなのおかしくない?;ペーパーロールスター;ロースト・ビーチ・ベイベー;化けよ;問題集;鯨の巣"],
-        ["jp-alt", "Khaki|お祝い;Undercurrent;車輪;萌芽;裸、道すがら"],
-        ["jp-alt", "ブランデー戦記|Musica;ストックホルムの箱;Kids;Coming-of-age Story;悪夢のような;27:00;Fix"],
-        ["jp-alt", "鉄風東京|外灯とアパート;東京;スプリング;遥か鳥は名残を惜しむ;FLY;覚えていたのに"],
+        ["jp-alt", "the pillows|Funny Bunny;ハイブリッド レインボウ;Ride on shooting star;ストレンジ カメレオン;LAST DINOSAUR;LITTLE BUSTERS;スケアクロウ;アナザーモーニング;バビロン 天使の詩;MY FOOT"],
+        ["jp-alt", "LOSTAGE|手紙;NEVERLAND;戦争;コンクリート;青い花;春の嵐;GOOD LUCK"],
+        ["jp-alt", "MO'SOME TONEBENDER|Future is NOW;ロッキンルーラ;GREEN & GOLD;ペチカ;BIG-S;青年は荒野をめざす;Shining"],
+        ["jp-alt", "toddle|Chase It;Vacantly;Recollection;a sight;sweet home"],
+        ["jp-alt", "54-71|ceiling;daddy;bobo;beyonce;uh"],
+        ["jp-alt", "w.o.d.|1994;STARS;バニラ・スカイ;丸い真理を蹴り上げて、マリー。;リビドー;イカロス;オレンジ;My Generation;楽園"],
+        ["jp-alt", "ドミコ|こんなのおかしくない？;ペーパーロールスター;まどろまない;化けよ;血を嫌い肉を好む;地動説;ロースト・ビーチ・ベイベー;問題発生です;くじらの巣"],
+        ["jp-alt", "Khaki|裸の王様;お祝い;車を飛ばして;Undercurrent;子宮;害虫"],
+        ["jp-alt", "ブランデー戦記|Musica;Kids;ストックホルムの箱;悪夢のような;Coming-of-age Story;27:00;僕らの日々;春"],
+        ["jp-alt", "鉄風東京|外灯とアパート;東京;スプリング;遥か;知ってる;FLY"],
 
         // ==================== SHOEGAZE ====================
         ["shoegaze", "kurayamisaka|farewell;theme;metro;evergreens;jitensha;modify;seasons"],
@@ -899,13 +945,13 @@
         ["shoegaze", "溶けない名前|制服を脱いで;少女の祈り;夕暮れの街"],
         ["shoegaze", "くだらない1日|やるせない;ぼくのすべて;記憶"],
         ["shoegaze", "Luminous Orange|Walkblind;Drop You Vivid Colours;Untold"],
-        ["shoegaze", "Cruyff in the Bedroom|sunburst;she is a monster;ukiyoe;honey;lazy"],
-        ["shoegaze", "Hartfield|Liberated;Always;In Every Dream;True Color, True Lie"],
-        ["shoegaze", "Plastic Girl in Closet|cocoa;chocolate;starry;Puddle"],
-        ["shoegaze", "エイプリルブルー|ベイビーブルー;花とか猫とか;スターライト;イノセンス"],
-        ["shoegaze", "SPOOL|cyan;sway;Be My Baby;スーサイド・ガール"],
-        ["shoegaze", "雪国|東京;青いサイダー;素直なままで;シオン"],
-        ["shoegaze", "downt|13月;minamo;挨拶;AM4:50"],
+        ["shoegaze", "Cruyff in the Bedroom|sunflower;caramel;fickle;clear;cry baby"],
+        ["shoegaze", "Hartfield|Liar, Liar;In My Mind;True Color, True Lie;Sometime, Somewhere;Beautiful"],
+        ["shoegaze", "Plastic Girl in Closet|PAINT;COCORO;EYE;TEENAGE;MELANCHOLIA;CANDY"],
+        ["shoegaze", "エイプリルブルー|ベイビーブルー;スターライト;イノセンス;花とか星とか;エイプリルブルー;フラッシュバック;サンデー"],
+        ["shoegaze", "SPOOL|be my baby;Supernova;sway;cyan;time;siren;all my love"],
+        ["shoegaze", "雪国|東京;青になる;海を忘れた街;ステレオ"],
+        ["shoegaze", "downt|13月;AM4:50;Mizu;A;キク;Whale;前奏"],
 
         // ==================== POST / MATH ====================
         ["post-math", "toe|グッドバイ;孤独の発明;むこう岸が視る夢;Two Moons;エソテリック;Tremolo+Delay;C;ラストナイト;すべてをここに;After Image;I Dance Alone;Past and Language;F_A_R;My Little Wish"],
@@ -923,13 +969,13 @@
         ["post-math", "Nuito|NeKoMaJiN vs;Lo-Fi-Sci-Fi;Inner-Outer"],
         ["post-math", "mudy on the 昨晩|YOUTH;2000;ヒズミ;A.M.4:00"],
         ["post-math", "the band apart|Eric.W;higher;Coral Reef;夜の向こうへ;K.and his bike;I love you Wasted Junks & Greens;38月62日"],
-        ["post-math", "österreich|無能;楽園の君;映画;贅沢な骨;きみをしらない;胎児の夢"],
-        ["post-math", "JYOCHO|太陽と暮らしてきた;互いの宇宙;family;sugoi kawaii JYOCHO;純粋な人;みんなおなじ"],
-        ["post-math", "cinema staff|great escape;西南西の虹;AMK HOLLIC;白い砂漠のマーチ;希望の残骸;小さな食卓;salvage me"],
-        ["post-math", "ハイスイノナサ|地下鉄のダイナモ;都市の記憶;変身;動態視力;反映"],
-        ["post-math", "rega|VIP;R2;Endor;B.L.T."],
-        ["post-math", "A Picture of Her|The bell tolls;No exit;Seize the day;History repeats itself"],
-        ["post-math", "malegoat|2000;Plan;Snail;For instance"],
+        ["post-math", "österreich|無能;楽園の君;贅沢な骨;映画;きみを連れていく;太陽はまた昇る;ガイド"],
+        ["post-math", "JYOCHO|太陽と暮らしてきた;family;A Parallel Universe;pure circle;sugoi kawaii JYOCHO;互いの宇宙;みんなおなじ;光あつめておいでよ"],
+        ["post-math", "cinema staff|great escape;西南西の虹;AMK HOLLIC;白い砂漠のマーチ;小さな食卓;KARAKURI in the skywalkers;望郷;theme of us;GATE"],
+        ["post-math", "ハイスイノナサ|地下鉄のダイナモ;動物の身体;reflection;logo;変革の気、蜂蜜の夕陽;平熱の街;少年の季節"],
+        ["post-math", "rega|VIP;END;ORANGE;RUSH;FIGHT"],
+        ["post-math", "A Picture of Her|The bell tolls;No exit;C;Seize;History repeats itself;1992"],
+        ["post-math", "malegoat|Plan;Keep on Going;Another Day;Here and There;To My Friends"],
 
         // ==================== INDIE / LO-FI ====================
         ["indie-lofi", "ミツメ|煙突;あこがれ;エスパー;漂う船;忘れる;タイムマシン;霧の中;せめて眠るまえに;ディレイ;睡魔;fly me to the mars;クラゲ;三角定規;フィクション;トニック・ラブ"],
@@ -952,14 +998,14 @@
         ["indie-lofi", "スカート|静かな夜がいい;ストーリー;駆ける;視界良好;ランプトン"],
         ["indie-lofi", "cero|Summer Soul;Orphans;魚の骨 鳥の羽根;街の報せ;わたしのすがた"],
         ["indie-lofi", "幽体コミュニケーションズ|ショートショート;ミュウ;巡礼;旅する海"],
-        ["indie-lofi", "トリプルファイヤー|スキルアップ;次やったら殴る;トラックにひかれた;カモン;お酒を飲むと楽しいね;相席屋に行きたい;野球選手になる夢"],
-        ["indie-lofi", "森は生きている|帰ろう;日々の泡沫;ロンド;プレリュード;グッド・ナイト;煙夜の夢"],
-        ["indie-lofi", "NOT WONK|Laughing Nerds And A Wallflower;Down The Valley;Subtle Flicker;Slow Burning"],
-        ["indie-lofi", "No Buses|Tic;Girl;Pretty Old Man;Ill Humor;I'm With You"],
-        ["indie-lofi", "田中ヤコブ|THE FOG;BIKE;えかき;リメンバー;ミミコ、味になる"],
-        ["indie-lofi", "ゆうらん船|鉛の飛行船;青い鳥;Chicago, IL;春;サブマリン"],
-        ["indie-lofi", "Helsinki Lambda Club|ユアンと踊れ;ロックンロール・プランクスター;PIZZA;Super Nice Fast Car Blues;Good News Is Bad News"],
-        ["indie-lofi", "キセル|ベガ;ハナレバナレ;ギンヤンマ;たまにはね;ビューティフル・デイ"],
+        ["indie-lofi", "トリプルファイヤー|スキルアップ;次やったら殴る;面白いパーティー;トラック;野球選手になるために;相席屋に行きたい;お酒を飲むと楽しいね;ギフテッド"],
+        ["indie-lofi", "森は生きている|日々の泡沫;煙夜の夢;ロンド;プレリュード;グッド・ナイト"],
+        ["indie-lofi", "NOT WONK|Laughing Nerds and a Wallflower;Down the Valley;Subtle Flicker;This Ordinary;Shattered;200530"],
+        ["indie-lofi", "No Buses|Tic;Girl;With or Without It;Cut My Nails;Pretty Old Man;Ill Humor;Number Four or Five"],
+        ["indie-lofi", "田中ヤコブ|THE FOG;ミミコ、味になる;BIKE;えかき;にほひ;小舟"],
+        ["indie-lofi", "ゆうらん船|春;山;卒業;雨の降る日には;青い鳥;Hurry Up;サブマリン"],
+        ["indie-lofi", "Helsinki Lambda Club|ユアンと踊れ;ロックンロール・プランクスター;PIZZA;Super Nice Fast Car Blues;午時葵;Good News Is Bad News;Chandler Bing"],
+        ["indie-lofi", "キセル|ベガ;ハナレバナレ;ギンヤンマ;たまにはね;ビューティフル・デイ;夏が来る;夕凪"],
 
         // ==================== US / UK ====================
         ["us-uk", "Radiohead|Paranoid Android;Let Down;No Surprises;Everything In Its Right Place;Weird Fishes/Arpeggi;Jigsaw Falling Into Place;Karma Police;Fake Plastic Trees;Creep;Exit Music (For a Film);How to Disappear Completely;Reckoner"],
@@ -976,20 +1022,20 @@
         ["us-uk", "The Strokes|Last Nite;Reptilia;Someday;Hard to Explain"],
         ["us-uk", "The Smashing Pumpkins|1979;Today;Mayonaise;Cherub Rock;Tonight, Tonight;Disarm"],
         ["us-uk", "Blur|Song 2;Coffee & TV;Beetlebum;Tender;Girls & Boys"],
-        ["us-uk", "The Cure|Just Like Heaven;Boys Don't Cry;Pictures of You;Friday I'm in Love;Lovesong;A Forest;Close to Me"],
-        ["us-uk", "Joy Division|Love Will Tear Us Apart;Disorder;Transmission;Atmosphere;Shadowplay;She's Lost Control"],
-        ["us-uk", "Fugazi|Waiting Room;Suggestion;Repeater;I'm So Tired;Blueprint"],
-        ["us-uk", "The Jesus and Mary Chain|Just Like Honey;April Skies;Head On;Psychocandy;Darklands"],
-        ["us-uk", "Cocteau Twins|Heaven or Las Vegas;Cherry-Coloured Funk;Lorelei;Iceblink Luck;Pearly-Dewdrops' Drops"],
-        ["us-uk", "Slint|Breadcrumb Trail;Good Morning, Captain;Washer;Nosferatu Man"],
-        ["us-uk", "Mogwai|Mogwai Fear Satan;Auto Rock;Take Me Somewhere Nice;Friend of the Night;Ritchie Sacramento"],
-        ["us-uk", "Yo La Tengo|Autumn Sweater;Sugarcube;Damage;Stockholm Syndrome;Blue Line Swinger"],
-        ["us-uk", "Built to Spill|Carry the Zero;Car;Goin' Against Your Mind;Else;Time Trap"],
-        ["us-uk", "Modest Mouse|Float On;Dramamine;3rd Planet;Trailer Trash;Dashboard"],
-        ["us-uk", "Weezer|Say It Ain't So;Buddy Holly;Undone - The Sweater Song;My Name Is Jonas;El Scorcho;Pink Triangle"],
-        ["us-uk", "Interpol|Obstacle 1;PDA;Evil;Slow Hands;NYC;Stella Was a Diver and She Was Always Down"],
-        ["us-uk", "Fontaines D.C.|Boys in the Better Land;Jackie Down the Line;Starburster;Favourite;Televised Mind"],
-        ["us-uk", "Black Country, New Road|Sunglasses;Concorde;The Place Where He Inserted the Blade;Chaos Space Marine;Bread Song"]
+        ["us-uk", "The Cure|Just Like Heaven;Boys Don't Cry;Pictures of You;Friday I'm in Love;A Forest;Lovesong;Close to Me;In Between Days"],
+        ["us-uk", "Joy Division|Love Will Tear Us Apart;Disorder;Transmission;Shadowplay;Atmosphere;She's Lost Control;New Dawn Fades"],
+        ["us-uk", "Fugazi|Waiting Room;Repeater;Suggestion;Turnover;Blueprint;Bad Mouth;Merchandise"],
+        ["us-uk", "The Jesus and Mary Chain|Just Like Honey;April Skies;Head On;Darklands;Some Candy Talking;Taste of Cindy"],
+        ["us-uk", "Cocteau Twins|Heaven or Las Vegas;Cherry-Coloured Funk;Lorelei;Iceblink Luck;Pearly-Dewdrops' Drops;Frou-frou Foxes in Midsummer Fires"],
+        ["us-uk", "Slint|Breadcrumb Trail;Good Morning, Captain;Washer;Nosferatu Man;Don, Aman"],
+        ["us-uk", "Mogwai|Mogwai Fear Satan;Auto Rock;Take Me Somewhere Nice;Hunted by a Freak;Christmas Steps;Ritchie Sacramento"],
+        ["us-uk", "Yo La Tengo|Autumn Sweater;Sugarcube;Damage;Stockholm Syndrome;Tom Courtenay;Nowhere Near"],
+        ["us-uk", "Built to Spill|Carry the Zero;Car;Goin' Against Your Mind;Else;Time Trap;Kicked It in the Sun"],
+        ["us-uk", "Modest Mouse|Float On;Dramamine;Trailer Trash;3rd Planet;Dashboard;Ocean Breathes Salty"],
+        ["us-uk", "Weezer|Say It Ain't So;Buddy Holly;Undone - The Sweater Song;El Scorcho;My Name Is Jonas;Pink Triangle;Island in the Sun"],
+        ["us-uk", "Interpol|Obstacle 1;Evil;PDA;NYC;Slow Hands;Untitled;C'mere"],
+        ["us-uk", "Fontaines D.C.|Boys in the Better Land;A Hero's Death;Jackie Down the Line;Starburster;Big;Televised Mind"],
+        ["us-uk", "Black Country, New Road|Concorde;The Place Where He Inserted the Blade;Chaos Space Marine;Sunglasses;Athens, France;Bread Song"]
       ];
 
       // Parse compact catalog into flat track objects with sequential index numbers
@@ -1016,86 +1062,30 @@
       });
 
       /* =======================================================================
-         2. STATE, STORAGE & ENVIRONMENT DETECTION
+         2. STATE & STORAGE
          ======================================================================= */
       const STORAGE_SAVED = "still_saved_v12";
       const STORAGE_HISTORY = "still_history_v12";
       const STORAGE_THEME = "still_theme_v12";
-      const API_TIMEOUT_MS = 4000;
-      const API_DEBOUNCE_MS = 180;
-      const API_SEARCH_LIMIT = 15;
+      const API_TIMEOUT_MS = 4500;
+      const DEBOUNCE_NEXT_MS = 180;
 
-      // Iframe-aware & iOS-aware Apple Music link handling:
-      // Only remove target="_blank" on standalone iOS Safari (NOT inside iframes like Preview mode).
+      const isIOS = /iP(hone|od|ad)/.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
       const isInIframe = (function () {
         try { return window.self !== window.top; } catch (e) { return true; }
       })();
-      const isIOS = /iP(hone|od|ad)/.test(navigator.userAgent) ||
-        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
       if (isIOS && !isInIframe) {
         const appleLinkEl = document.getElementById("linkApple");
-        if (appleLinkEl) appleLinkEl.removeAttribute("target");
+        if (appleLinkEl) {
+          appleLinkEl.removeAttribute("target");
+          appleLinkEl.removeAttribute("rel");
+        }
       }
-
-      // Comprehensive JP/Romaji/EN artist aliases for iTunes Search API matching
-      const ARTIST_ALIASES = {
-        "NUMBER GIRL": ["ナンバーガール"],
-        "SUPERCAR": ["スーパーカー"],
-        "ゆらゆら帝国": ["Yura Yura Teikoku"],
-        "坂本慎太郎": ["Shintaro Sakamoto"],
-        "くるり": ["Quruli"],
-        "フィッシュマンズ": ["Fishmans"],
-        "銀杏BOYZ": ["Ging Nang Boyz"],
-        "相対性理論": ["Soutaiseiriron"],
-        "羊文学": ["Hitsujibungaku"],
-        "リーガルリリー": ["Regal Lily"],
-        "カネコアヤノ": ["Ayano Kaneko", "Kaneko Ayano"],
-        "踊ってばかりの国": ["Odotte Bakari no Kuni"],
-        "ハヌマーン": ["Hanuman"],
-        "きのこ帝国": ["Kinokoteikoku", "Kinoko Teikoku"],
-        "宇宙ネコ子": ["Uchu Nekoko"],
-        "揺らぎ": ["Yuragi"],
-        "17歳とベルリンの壁": ["17 Sai to Berlin no Kabe", "17 Years Old and Berlin Wall"],
-        "東京酒吐座": ["Tokyo Shoegazer"],
-        "死んだ僕の彼女": ["My Dead Girlfriend"],
-        "溶けない名前": ["Tokenainamae", "Tokenai Namae"],
-        "くだらない1日": ["Kudaranai 1nichi"],
-        "凛として時雨": ["Ling tosite sigure"],
-        "te'": ["te"],
-        "宇宙コンビニ": ["Uchu Conbini"],
-        "mudy on the 昨晩": ["mudy on the sakuban"],
-        "ミツメ": ["mitsume"],
-        "笹川真生": ["Mao Sasagawa"],
-        "文藝天国": ["Bungei Tengoku"],
-        "青葉市子": ["Ichiko Aoba"],
-        "空気公団": ["Kukikodan"],
-        "君島大空": ["Ohzora Kimishima"],
-        "崎山蒼志": ["Soushi Sakiyama"],
-        "ペトロールズ": ["Petrolz"],
-        "折坂悠太": ["Yuta Orisaka"],
-        "家主": ["Yanushi"],
-        "柴田聡子": ["Satoko Shibata"],
-        "シャムキャッツ": ["Siamese Cats", "Siamesecats"],
-        "スカート": ["Skirt"],
-        "幽体コミュニケーションズ": ["Yutai Communications"],
-        "ドミコ": ["domico"],
-        "ブランデー戦記": ["Brandy Senki"],
-        "鉄風東京": ["Teppu Tokyo"],
-        "エイプリルブルー": ["AprilBlue"],
-        "雪国": ["Yukiguni"],
-        "österreich": ["osterreich"],
-        "ハイスイノナサ": ["Haisuinonasa"],
-        "トリプルファイヤー": ["Triple Fire"],
-        "森は生きている": ["Mori wa Ikiteiru"],
-        "田中ヤコブ": ["Jacob Tanaka"],
-        "ゆうらん船": ["Yuransen"],
-        "キセル": ["Kicell"]
-      };
 
       const genreDecks = {};
       const itunesCache = new Map();
-      let fetchDebounceTimer = null;
 
       const state = {
         genre: "all",
@@ -1186,150 +1176,110 @@
       }
 
       /* =======================================================================
-         4. MULTI-STAGE ITUNES SEARCH API & CANONICAL JP APPLE MUSIC LINKS
+         4. MULTI-STAGE ITUNES SEARCH API (OFFICIAL JP trackViewUrl + HIGH HIT RATE)
          ======================================================================= */
+      const NON_ORIGINAL_RE = /(karaoke|カラオケ|オルゴール|orgel|music box|piano cover|tribute|カバー|cover|instrumental|off vocal|8-bit|lullaby|ringtone)/i;
+
       function normalizeText(str) {
         return String(str || "")
-          .normalize("NFKC")
           .toLowerCase()
-          .replace(/[\s\u3000・\-_'".,!?()（）「」『』\[\]【】\/&＆●〜~:;+]/g, "");
-      }
-
-      function stripParentheticals(str) {
-        return String(str || "")
-          .replace(/[\(（\[【][^\)）\]】]*[\)）\]】]/g, " ")
-          .replace(/\s+/g, " ")
-          .trim();
-      }
-
-      function stripSymbolsForQuery(str) {
-        return String(str || "")
           .normalize("NFKC")
-          .replace(/[『』「」・●'\/?!()（）\[\]【】".,。、]/g, " ")
+          .replace(/[\s\u3000・\-_'"`.,!?！？()（）「」『』\[\]／\/&＆+＋●○◎。、]/g, "");
+      }
+
+      function stripSymbols(str) {
+        return String(str || "")
+          .replace(/[『』「」()（）\[\]!?！？.,。、・●'"]/g, " ")
           .replace(/\s+/g, " ")
           .trim();
       }
 
-      /**
-       * Build a clean JP-store-only canonical Apple Music Universal Link.
-       * Prefers ID-based URL (https://music.apple.com/jp/album/_/{collectionId}?i={trackId})
-       * to avoid long percent-encoded Japanese slugs that break iOS app handoff.
-       * NEVER returns a /us/ URL.
-       */
-      function buildCanonicalJpAppleUrl(match, storeCountry) {
-        if (storeCountry !== "JP" || !match || match.isStreamable === false) return "";
-
-        if (match.collectionId && match.trackId) {
-          return "https://music.apple.com/jp/album/_/" +
-            encodeURIComponent(String(match.collectionId)) +
-            "?i=" + encodeURIComponent(String(match.trackId));
+      function cleanAppleUrl(rawUrl) {
+        if (!rawUrl) return "";
+        try {
+          const u = new URL(rawUrl);
+          u.searchParams.delete("uo");
+          return u.toString();
+        } catch (e) {
+          return String(rawUrl).replace(/[?&]uo=\d+/g, "");
         }
-
-        if (match.trackViewUrl) {
-          try {
-            const u = new URL(match.trackViewUrl);
-            u.searchParams.delete("uo");
-            if (u.hostname.indexOf("music.apple.com") !== -1 && u.pathname.indexOf("/jp/") === 0) {
-              return u.toString();
-            }
-          } catch (e) {
-            const cleaned = String(match.trackViewUrl).replace(/[?&]uo=\d+/g, "");
-            if (cleaned.indexOf("music.apple.com/jp/") !== -1) return cleaned;
-          }
-        }
-        return "";
       }
 
-      const PENALTY_TERMS = [
-        "karaoke", "instrumental", "off vocal", "orgel", "オルゴール",
-        "music box", "cover", "tribute", "piano version", "lofi remix", "カラオケ"
-      ];
-
-      function containsPenaltyTerm(rawText, originalTitle) {
-        const candidateLower = String(rawText || "").normalize("NFKC").toLowerCase();
-        const origLower = String(originalTitle || "").normalize("NFKC").toLowerCase();
-        return PENALTY_TERMS.some(function (term) {
-          return candidateLower.includes(term) && !origLower.includes(term);
-        });
+      function getArtistCandidates(artist) {
+        const list = [normalizeText(artist)];
+        const aliases = ARTIST_ALIASES[artist];
+        if (Array.isArray(aliases)) {
+          aliases.forEach(function (a) { list.push(normalizeText(a)); });
+        }
+        return list.filter(Boolean);
       }
 
-      function parseItunesResponse(data, track, storeCountry, options) {
+      function parseItunesResponse(data, track, country, requireArtistMatch) {
         if (!data || !Array.isArray(data.results) || data.results.length === 0) return null;
 
-        const requireArtistMatch = Boolean(options && options.requireArtistMatch);
-        const artistCandidates = [track.artist]
-          .concat(ARTIST_ALIASES[track.artist] || [])
-          .map(normalizeText)
-          .filter(Boolean);
-
+        const artistCandidates = getArtistCandidates(track.artist);
         const targetTitle = normalizeText(track.title);
-        const targetTitleNoParen = normalizeText(stripParentheticals(track.title));
+        const targetIsNonOrig = NON_ORIGINAL_RE.test(track.title);
 
         let best = null;
-        let bestScore = -Infinity;
+        let bestScore = -999;
 
         data.results.forEach(function (item) {
+          if (item.wrapperType && item.wrapperType !== "track") return;
+          if (item.kind && item.kind !== "song") return;
+
           const itemArtist = normalizeText(item.artistName);
           const itemTitle = normalizeText(item.trackName);
-          const itemTitleNoParen = normalizeText(stripParentheticals(item.trackName));
 
-          let artistScore = 0;
-          if (itemArtist) {
-            for (let i = 0; i < artistCandidates.length; i++) {
-              const cand = artistCandidates[i];
-              if (itemArtist === cand) {
-                artistScore = Math.max(artistScore, 15);
-              } else if (itemArtist.includes(cand) || cand.includes(itemArtist)) {
-                artistScore = Math.max(artistScore, 10);
-              }
+          let artistMatched = false;
+          for (let i = 0; i < artistCandidates.length; i++) {
+            const cand = artistCandidates[i];
+            if (itemArtist === cand || itemArtist.includes(cand) || cand.includes(itemArtist)) {
+              artistMatched = true;
+              break;
             }
           }
 
-          let titleScore = 0;
-          if (itemTitle && targetTitle) {
-            if (itemTitle === targetTitle || (targetTitleNoParen && itemTitleNoParen === targetTitleNoParen)) {
-              titleScore = 15;
-            } else if (
-              itemTitle.includes(targetTitle) ||
-              targetTitle.includes(itemTitle) ||
-              (targetTitleNoParen && itemTitleNoParen && (itemTitleNoParen.includes(targetTitleNoParen) || targetTitleNoParen.includes(itemTitleNoParen)))
-            ) {
-              titleScore = 10;
-            }
+          if (requireArtistMatch && !artistMatched) return;
+
+          let score = 0;
+          if (artistMatched) score += 20;
+
+          if (targetTitle && itemTitle) {
+            if (itemTitle === targetTitle) score += 25;
+            else if (itemTitle.includes(targetTitle) || targetTitle.includes(itemTitle)) score += 15;
           }
 
-          if (requireArtistMatch && artistScore === 0) return;
+          if (item.previewUrl) score += 12;
+          if (item.isStreamable === true) score += 8;
 
-          const relevanceScore = artistScore + titleScore;
-          if (relevanceScore < 10) return;
-
-          let totalScore = relevanceScore;
-          if (item.previewUrl) totalScore += 14;
-          if (item.isStreamable === true) totalScore += 6;
-          if (containsPenaltyTerm(item.trackName, track.title) || containsPenaltyTerm(item.collectionName, track.title)) {
-            totalScore -= 40;
+          const combinedLabel = (item.trackName || "") + " " + (item.collectionName || "") + " " + (item.artistName || "");
+          if (!targetIsNonOrig && NON_ORIGINAL_RE.test(combinedLabel)) {
+            score -= 35;
           }
 
-          if (totalScore > bestScore) {
-            bestScore = totalScore;
+          if (score > bestScore) {
+            bestScore = score;
             best = item;
           }
         });
 
-        if (!best || bestScore < 10) return null;
+        if (!best || bestScore < 15) return null;
 
         const year = best.releaseDate ? String(best.releaseDate).slice(0, 4) : "";
+        const canStream = best.isStreamable !== false;
+        const isJpStore = country === "JP";
 
         return {
           artwork: best.artworkUrl100 || "",
           previewUrl: best.previewUrl || "",
           album: best.collectionName || "",
           year: year,
-          appleUrl: buildCanonicalJpAppleUrl(best, storeCountry)
+          appleUrl: (isJpStore && canStream && best.trackViewUrl) ? cleanAppleUrl(best.trackViewUrl) : ""
         };
       }
 
-      function fetchViaJsonp(url, track, storeCountry, options) {
+      function fetchJsonpRaw(url) {
         return new Promise(function (resolve) {
           const cbName = "__still_cb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
           let settled = false;
@@ -1344,7 +1294,7 @@
             if (!settled) {
               settled = true;
               cleanup();
-              resolve({ ok: false, media: null });
+              resolve({ ok: false, data: null });
             }
           }, API_TIMEOUT_MS);
 
@@ -1353,7 +1303,7 @@
               settled = true;
               clearTimeout(timer);
               cleanup();
-              resolve({ ok: true, media: parseItunesResponse(data, track, storeCountry, options) });
+              resolve({ ok: true, data: data });
             }
           };
 
@@ -1362,7 +1312,7 @@
               settled = true;
               clearTimeout(timer);
               cleanup();
-              resolve({ ok: false, media: null });
+              resolve({ ok: false, data: null });
             }
           };
 
@@ -1371,12 +1321,10 @@
         });
       }
 
-      async function executeItunesQuery(term, storeCountry, extraParams, track, options) {
+      async function queryItunes(term, country) {
         const url = "https://itunes.apple.com/search?term=" +
           encodeURIComponent(term) +
-          "&media=music&entity=song&limit=" + API_SEARCH_LIMIT +
-          "&country=" + storeCountry +
-          (extraParams || "");
+          "&media=music&entity=song&limit=10&country=" + country;
 
         const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
         const timer = setTimeout(function () {
@@ -1388,110 +1336,70 @@
           clearTimeout(timer);
           if (res.ok) {
             const data = await res.json();
-            return { ok: true, media: parseItunesResponse(data, track, storeCountry, options) };
+            return { ok: true, data: data };
           }
         } catch (err) {
           clearTimeout(timer);
         }
 
-        return await fetchViaJsonp(url, track, storeCountry, options);
+        return await fetchJsonpRaw(url);
       }
 
-      /**
-       * 5-Stage Multi-Fallback Search Pipeline:
-       * Stages 1-4 query JP store (sets both previewUrl and canonical JP appleUrl).
-       * Stage 5 queries US store ONLY if previewUrl is still missing, and NEVER sets appleUrl.
-       */
-      async function fetchTrackMedia(track) {
+      async function fetchTrackMedia(track, seq) {
         if (itunesCache.has(track.id)) return itunesCache.get(track.id);
 
-        let anySuccess = false;
-        let combined = {
-          artwork: "",
-          previewUrl: "",
-          album: "",
-          year: "",
-          appleUrl: ""
-        };
-        const seenQueries = new Set();
+        const attempts = [
+          { term: track.artist + " " + track.title, country: "JP", strict: false }
+        ];
 
-        function mergeMedia(result, allowAppleUrl) {
-          if (result.ok) anySuccess = true;
-          const m = result.media;
-          if (!m) return;
-          if (!combined.previewUrl && m.previewUrl) combined.previewUrl = m.previewUrl;
-          if (!combined.artwork && m.artwork) combined.artwork = m.artwork;
-          if (!combined.album && m.album) combined.album = m.album;
-          if (!combined.year && m.year) combined.year = m.year;
-          if (allowAppleUrl && !combined.appleUrl && m.appleUrl) combined.appleUrl = m.appleUrl;
+        const cleanTerm = stripSymbols(track.artist) + " " + stripSymbols(track.title);
+        if (cleanTerm !== (track.artist + " " + track.title)) {
+          attempts.push({ term: cleanTerm, country: "JP", strict: false });
         }
 
-        function hasCompleteJpMatch() {
-          return Boolean(combined.previewUrl && combined.appleUrl);
-        }
-
-        const primaryTerm = track.artist + " " + track.title;
-        const cleanedCombined = stripSymbolsForQuery(primaryTerm);
         const aliases = ARTIST_ALIASES[track.artist];
-        const primaryAlias = aliases && aliases.length > 0 ? aliases[0] : "";
-        const cleanedTitle = stripSymbolsForQuery(track.title);
-
-        // Build JP stages (1 to 4)
-        const jpStages = [];
-
-        // Stage 1 (JP): artist + title
-        seenQueries.add("JP|" + primaryTerm);
-        jpStages.push({ term: primaryTerm, extra: "", options: null });
-
-        // Stage 2 (JP): symbol-stripped artist + title (if different)
-        if (cleanedCombined && !seenQueries.has("JP|" + cleanedCombined)) {
-          seenQueries.add("JP|" + cleanedCombined);
-          jpStages.push({ term: cleanedCombined, extra: "", options: null });
+        if (Array.isArray(aliases) && aliases.length > 0) {
+          attempts.push({ term: aliases[0] + " " + track.title, country: "JP", strict: false });
         }
 
-        // Stage 3 (JP): alias artist + title (if alias exists)
-        if (primaryAlias) {
-          const aliasTerm = (primaryAlias + " " + track.title).trim();
-          if (aliasTerm && !seenQueries.has("JP|" + aliasTerm)) {
-            seenQueries.add("JP|" + aliasTerm);
-            jpStages.push({ term: aliasTerm, extra: "", options: null });
+        attempts.push({ term: track.title, country: "JP", strict: true });
+
+        // US fallback only for 30s preview & metadata (never overwrites JP Apple Music URL)
+        const usArtist = (Array.isArray(aliases) && aliases.length > 0) ? aliases[0] : track.artist;
+        attempts.push({ term: usArtist + " " + stripSymbols(track.title), country: "US", strict: true });
+
+        let bestResult = null;
+        let hadNetworkSuccess = false;
+
+        for (let i = 0; i < attempts.length; i++) {
+          if (seq !== state.renderSeq) return null;
+
+          const att = attempts[i];
+          const res = await queryItunes(att.term, att.country);
+          if (!res.ok) continue;
+          hadNetworkSuccess = true;
+
+          const parsed = parseItunesResponse(res.data, track, att.country, att.strict);
+          if (!parsed) continue;
+
+          if (!bestResult) {
+            bestResult = parsed;
+          } else {
+            if (!bestResult.previewUrl && parsed.previewUrl) bestResult.previewUrl = parsed.previewUrl;
+            if (!bestResult.artwork && parsed.artwork) bestResult.artwork = parsed.artwork;
+            if (!bestResult.album && parsed.album) bestResult.album = parsed.album;
+            if (!bestResult.year && parsed.year) bestResult.year = parsed.year;
+            if (!bestResult.appleUrl && parsed.appleUrl) bestResult.appleUrl = parsed.appleUrl;
           }
+
+          // Stop early once we have both JP Apple Music URL and a 30s preview
+          if (bestResult.appleUrl && bestResult.previewUrl) break;
         }
 
-        // Stage 4 (JP): title only (requires strict artist match)
-        if (cleanedTitle.length >= 2 && !seenQueries.has("JP_SONG|" + cleanedTitle)) {
-          seenQueries.add("JP_SONG|" + cleanedTitle);
-          jpStages.push({
-            term: cleanedTitle,
-            extra: "&attribute=songTerm",
-            options: { requireArtistMatch: true }
-          });
+        if (hadNetworkSuccess) {
+          itunesCache.set(track.id, bestResult);
         }
-
-        for (let i = 0; i < jpStages.length; i++) {
-          const st = jpStages[i];
-          const res = await executeItunesQuery(st.term, "JP", st.extra, track, st.options);
-          mergeMedia(res, true);
-          if (hasCompleteJpMatch()) break;
-        }
-
-        // Stage 5 (US): ONLY if still missing previewUrl; NEVER sets appleUrl
-        if (!combined.previewUrl) {
-          const usTerm = ((primaryAlias || track.artist) + " " + track.title).trim();
-          const resUs = await executeItunesQuery(usTerm, "US", "", track, null);
-          mergeMedia(resUs, false);
-        }
-
-        const hasAnyData = Boolean(
-          combined.previewUrl || combined.appleUrl || combined.album || combined.year || combined.artwork
-        );
-        const finalMedia = hasAnyData ? combined : null;
-
-        // Only cache if at least one request succeeded (avoid caching transient network errors)
-        if (anySuccess) {
-          itunesCache.set(track.id, finalMedia);
-        }
-        return finalMedia;
+        return bestResult;
       }
 
       /* =======================================================================
@@ -1584,6 +1492,37 @@
         persistHistory();
       }
 
+      let fetchDebounceTimer = null;
+
+      function applyMediaToDOM(media, seq) {
+        if (seq !== state.renderSeq || !media) return;
+
+        const albumEl = document.getElementById("trackAlbum");
+        if (media.album || media.year) {
+          const parts = [];
+          if (media.album) parts.push(media.album);
+          if (media.year) parts.push(media.year);
+          albumEl.textContent = parts.join(" · ");
+          albumEl.classList.add("visible");
+        }
+
+        if (media.previewUrl) {
+          audio.src = media.previewUrl;
+          document.getElementById("previewBar").classList.add("visible");
+          if (media.artwork) {
+            const thumb = document.getElementById("previewThumb");
+            thumb.onload = function () {
+              if (seq === state.renderSeq) thumb.classList.add("loaded");
+            };
+            thumb.src = media.artwork;
+          }
+        }
+
+        if (media.appleUrl) {
+          document.getElementById("linkApple").href = media.appleUrl;
+        }
+      }
+
       function applyTrackToDOM(track, pushHistory, immediateFetch) {
         state.currentTrack = track;
         const seq = ++state.renderSeq;
@@ -1622,51 +1561,20 @@
         hidePreviewPlayer();
         updateSavedButtons();
 
-        function applyMediaToDOM(media) {
-          if (seq !== state.renderSeq || !media) return;
-
-          if (media.album || media.year) {
-            const parts = [];
-            if (media.album) parts.push(media.album);
-            if (media.year) parts.push(media.year);
-            albumEl.textContent = parts.join(" · ");
-            albumEl.classList.add("visible");
-          }
-
-          if (media.previewUrl) {
-            audio.src = media.previewUrl;
-            document.getElementById("previewBar").classList.add("visible");
-            if (media.artwork) {
-              const thumb = document.getElementById("previewThumb");
-              thumb.onload = function () {
-                if (seq === state.renderSeq) thumb.classList.add("loaded");
-              };
-              thumb.src = media.artwork;
-            }
-          }
-
-          // Update Apple Music link ONLY with verified JP-store canonical URL
-          if (media.appleUrl) {
-            document.getElementById("linkApple").href = media.appleUrl;
-          }
-        }
-
-        if (fetchDebounceTimer) {
-          clearTimeout(fetchDebounceTimer);
-          fetchDebounceTimer = null;
-        }
+        if (fetchDebounceTimer) clearTimeout(fetchDebounceTimer);
 
         if (itunesCache.has(track.id)) {
-          applyMediaToDOM(itunesCache.get(track.id));
-        } else if (immediateFetch) {
-          fetchTrackMedia(track).then(applyMediaToDOM);
-        } else {
-          fetchDebounceTimer = setTimeout(function () {
-            fetchDebounceTimer = null;
-            if (seq !== state.renderSeq) return;
-            fetchTrackMedia(track).then(applyMediaToDOM);
-          }, API_DEBOUNCE_MS);
+          applyMediaToDOM(itunesCache.get(track.id), seq);
+          return;
         }
+
+        const delay = immediateFetch ? 0 : DEBOUNCE_NEXT_MS;
+        fetchDebounceTimer = setTimeout(function () {
+          if (seq !== state.renderSeq) return;
+          fetchTrackMedia(track, seq).then(function (media) {
+            applyMediaToDOM(media, seq);
+          });
+        }, delay);
       }
 
       let transitionTimer = null;
@@ -1714,7 +1622,6 @@
           mainBtn.type = "button";
           mainBtn.className = "drawer-item-main";
           mainBtn.addEventListener("click", function () {
-            // Immediate 0ms fetch when selecting a track from Saved/History
             renderTrack(item, false, true, true);
             closeDrawer();
           });
@@ -1857,7 +1764,7 @@
         }
       });
 
-      // Instant startup with 0ms immediate fetch
+      // Instant startup
       loadStorage();
       renderTrack(drawNextTrack("all"), true, false, true);
     })();
