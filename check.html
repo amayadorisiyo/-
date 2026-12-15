@@ -116,7 +116,6 @@
       gap: 16px;
       font-size: 0.8rem;
     }
-    .stat-badge { font-weight: 600; }
     .c-missing { color: var(--accent); }
     .c-diff { color: var(--warn); }
     .c-ok { color: var(--ok); }
@@ -178,7 +177,6 @@
     .tag-missing { background: rgba(196, 62, 43, 0.12); color: var(--accent); }
     .tag-diff { background: rgba(184, 107, 0, 0.14); color: var(--warn); }
     .tag-ok { background: rgba(42, 111, 78, 0.12); color: var(--ok); }
-    .tag-pending { background: var(--surface); color: var(--muted); }
     .hint { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
     .empty { padding: 36px; text-align: center; color: var(--muted); }
   </style>
@@ -186,7 +184,7 @@
 <body>
   <header>
     <div>
-      <h1>still. Catalog Auditor</h1>
+      <h1>still. Catalog Auditor (JSONP)</h1>
       <div class="sub">iTunes Search API (JPストア) を使って全139組・1,129曲の存在確認と表記ズレを機械検証します</div>
     </div>
     <div id="catalogMeta" class="sub mono"></div>
@@ -264,6 +262,7 @@
       "use strict";
 
       const STORAGE_KEY = "still_audit_results_v1";
+      const JSONP_TIMEOUT_MS = 8000;
       const NON_ORIGINAL_RE = /(karaoke|カラオケ|オルゴール|orgel|music box|piano cover|tribute|カバー|cover|instrumental|off vocal|8-bit|lullaby|ringtone)/i;
 
       const ARTIST_ALIASES = {
@@ -466,7 +465,6 @@
         ["us-uk", "Black Country, New Road|Concorde;The Place Where He Inserted the Blade;Chaos Space Marine;Sunglasses;Athens, France;Bread Song"]
       ];
 
-      // Parse catalog into artists & tracks
       const ARTISTS = [];
       const TRACKS = [];
       let trackIdx = 1;
@@ -486,7 +484,6 @@
 
       document.getElementById("catalogMeta").textContent = ARTISTS.length + " ARTISTS / " + TRACKS.length + " TRACKS";
 
-      // State
       let results = {};
       let currentFilter = "issues";
       let running = false;
@@ -502,7 +499,6 @@
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(results)); } catch (e) {}
       }
 
-      // Text matching utilities
       function norm(str) {
         return String(str || "")
           .toLowerCase()
@@ -588,7 +584,6 @@
             return;
           }
 
-          // Exact match (either raw or ignoring remaster/live suffix)
           if (itemNorm === targetNorm || itemCleanNorm === targetNorm) {
             const score = rawTitle === track.title ? 100 : 95;
             if (score > bestScore) {
@@ -599,7 +594,6 @@
             return;
           }
 
-          // Substring or high similarity -> diff candidate
           const sim = Math.max(similarity(targetNorm, itemNorm), similarity(targetNorm, itemCleanNorm));
           const isSub = (targetNorm.length >= 2 && (itemCleanNorm.includes(targetNorm) || targetNorm.includes(itemCleanNorm)));
           if (sim >= 0.62 || (isSub && sim >= 0.45)) {
@@ -627,37 +621,65 @@
         };
       }
 
-      // iTunes API fetch with rate-limit detection
       function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
-      async function queryItunes(term, limit) {
-        const url = "https://itunes.apple.com/search?term=" +
-          encodeURIComponent(term) +
-          "&media=music&entity=song&country=JP&limit=" + limit;
+      // JSONP query to bypass Safari CORS restrictions
+      function queryItunesJsonp(term, limit) {
+        return new Promise(function (resolve) {
+          const cbName = "__audit_cb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+          let settled = false;
+          const script = document.createElement("script");
 
-        try {
-          const res = await fetch(url);
-          if (res.status === 403 || res.status === 429) {
-            return { rateLimited: true, items: [] };
+          function cleanup() {
+            if (script.parentNode) script.parentNode.removeChild(script);
+            try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
           }
-          if (!res.ok) return { rateLimited: false, items: [] };
-          const data = await res.json();
-          return { rateLimited: false, items: Array.isArray(data.results) ? data.results : [] };
-        } catch (e) {
-          // Network or CORS error on 403/429 frequently throws TypeError in browser
-          return { rateLimited: true, items: [] };
-        }
+
+          const timer = setTimeout(function () {
+            if (!settled) {
+              settled = true;
+              cleanup();
+              resolve({ rateLimited: true, items: [] });
+            }
+          }, JSONP_TIMEOUT_MS);
+
+          window[cbName] = function (data) {
+            if (!settled) {
+              settled = true;
+              clearTimeout(timer);
+              cleanup();
+              resolve({
+                rateLimited: false,
+                items: (data && Array.isArray(data.results)) ? data.results : []
+              });
+            }
+          };
+
+          script.onerror = function () {
+            if (!settled) {
+              settled = true;
+              clearTimeout(timer);
+              cleanup();
+              resolve({ rateLimited: true, items: [] });
+            }
+          };
+
+          script.src = "https://itunes.apple.com/search?term=" +
+            encodeURIComponent(term) +
+            "&media=music&entity=song&country=JP&limit=" + limit +
+            "&callback=" + cbName;
+          document.head.appendChild(script);
+        });
       }
 
       async function queryWithAutoCooldown(term, limit, label) {
         while (running && !paused) {
-          const res = await queryItunes(term, limit);
+          const res = await queryItunesJsonp(term, limit);
           if (!res.rateLimited) return res.items;
 
-          // Auto cooldown 60s on rate limit
           for (let s = 60; s > 0; s--) {
             if (!running || paused) return null;
-            setStatus("API制限を検知したため待機中... あと " + s + "秒 (" + label + ")");
+            setStatus("API制限または通信エラーを検知したため待機中... あと " + s + "秒 (" + label + ")");
             await sleep(1000);
           }
         }
@@ -764,7 +786,6 @@
         const interval = parseInt(document.getElementById("intervalSelect").value, 10) || 3200;
         const targetArtists = getTargetArtists();
 
-        // Phase 1: Artist Bulk Scan
         const unverifiedArtists = targetArtists.filter(function (a) {
           return a.tracks.some(function (t) { return !results[t.id]; });
         });
@@ -781,7 +802,6 @@
           let items = await queryWithAutoCooldown(a.artist, 200, a.artist);
           if (items === null) break;
 
-          // If artist had an alias and got 0 matched songs, try alias once
           const artistNorms = getArtistNorms(a.artist);
           const hasAnyArtistHit = items.some(function (it) { return artistMatches(it.artistName, artistNorms); });
           if (!hasAnyArtistHit && ARTIST_ALIASES[a.artist] && ARTIST_ALIASES[a.artist].length > 0) {
@@ -798,7 +818,6 @@
             if (evalRes.status === "ok") {
               results[t.id] = evalRes;
             } else {
-              // Mark temporarily for Phase 2 individual recheck
               results[t.id] = Object.assign({ needsRecheck: true }, evalRes);
             }
           });
@@ -808,7 +827,6 @@
           if (i < unverifiedArtists.length - 1) await sleep(interval);
         }
 
-        // Phase 2: Individual Recheck for tracks not confirmed OK in Phase 1
         if (running && !paused) {
           const toRecheck = getTargetTracks().filter(function (t) {
             return results[t.id] && results[t.id].needsRecheck;
@@ -827,7 +845,6 @@
             if (items === null) break;
 
             const evalRes = evaluateTrackAgainstItems(t, items);
-            // Keep earlier diff if Phase 2 returned missing
             if (evalRes.status === "missing" && results[t.id].status === "diff") {
               delete results[t.id].needsRecheck;
             } else {
@@ -847,7 +864,6 @@
         setStatus(paused ? "一時停止しました（「検証スタート / 再開」で続きから再開できます）" : "検証完了！「要確認リストをコピー」で結果を出力できます。", "");
       }
 
-      // Events
       document.getElementById("startBtn").addEventListener("click", runAudit);
       document.getElementById("pauseBtn").addEventListener("click", function () {
         paused = true;
