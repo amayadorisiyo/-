@@ -64,7 +64,6 @@
       transition: background-color 0.26s ease, color 0.26s ease;
     }
 
-    /* Subtle analog film grain overlay */
     .grain-overlay {
       position: fixed;
       inset: 0;
@@ -93,7 +92,6 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* App Shell */
     .app-shell {
       display: flex;
       flex-direction: column;
@@ -105,7 +103,6 @@
       z-index: 1;
     }
 
-    /* Minimal Top Header */
     .masthead {
       flex-shrink: 0;
       width: 100%;
@@ -163,7 +160,6 @@
       flex-shrink: 0;
     }
 
-    /* Horizontal Scrollable Genre Bar */
     .genre-bar {
       flex-shrink: 0;
       width: 100%;
@@ -218,7 +214,6 @@
       flex-shrink: 0;
     }
 
-    /* Main Editorial Stage */
     .stage-wrap {
       flex: 1;
       width: 100%;
@@ -307,7 +302,6 @@
       opacity: 1;
     }
 
-    /* Optional Inline Preview Bar (Hidden unless valid previewUrl loads) */
     .preview-bar {
       display: none;
       align-items: center;
@@ -398,7 +392,6 @@
       flex-shrink: 0;
     }
 
-    /* Utility & Streaming Links Row */
     .links-row {
       margin-top: 28px;
       display: flex;
@@ -431,7 +424,6 @@
       color: var(--accent);
     }
 
-    /* Bottom Action Bar */
     .action-footer {
       flex-shrink: 0;
       width: 100%;
@@ -524,7 +516,6 @@
       color: var(--ink-subtle);
     }
 
-    /* Slide-over Drawer */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -678,7 +669,6 @@
       background-color: var(--surface-hover);
     }
 
-    /* Desktop Refinements */
     @media (min-width: 768px) {
       .masthead {
         padding: 16px 36px;
@@ -715,7 +705,6 @@
   <div class="grain-overlay" aria-hidden="true"></div>
 
   <div class="app-shell">
-    <!-- Top Header -->
     <header class="masthead">
       <div class="brand">
         <span class="wordmark">still.</span>
@@ -727,7 +716,6 @@
       </div>
     </header>
 
-    <!-- Genre Filter Strip -->
     <nav id="genreBar" class="genre-bar" aria-label="Genre filter">
       <button class="genre-tab active" data-genre="all" type="button">All</button>
       <button class="genre-tab" data-genre="jp-alt" type="button">JP Alt</button>
@@ -737,7 +725,6 @@
       <button class="genre-tab" data-genre="us-uk" type="button">US / UK</button>
     </nav>
 
-    <!-- Main Editorial Typography Stage -->
     <main class="stage-wrap">
       <article id="editorialCard" class="editorial-card">
         <div class="meta-row mono">
@@ -752,7 +739,6 @@
         <div id="trackArtist" class="track-artist"></div>
         <div id="trackAlbum" class="track-album mono"></div>
 
-        <!-- Hidden by default; revealed only if real iTunes previewUrl loads -->
         <div id="previewBar" class="preview-bar" aria-label="30 second preview player">
           <img id="previewThumb" class="preview-thumb" alt="" decoding="async" />
           <button id="playBtn" class="preview-play-btn" type="button" aria-label="Play or pause preview">
@@ -781,7 +767,6 @@
       </article>
     </main>
 
-    <!-- Bottom Action Bar -->
     <footer class="action-footer">
       <div class="action-row">
         <button id="nextBtn" class="btn-next" type="button">
@@ -803,7 +788,6 @@
     </footer>
   </div>
 
-  <!-- Slide-over Drawer (Saved & History) -->
   <div id="drawerBackdrop" class="drawer-backdrop"></div>
   <aside id="drawer" class="drawer" aria-label="Saved and History">
     <div class="drawer-header">
@@ -827,7 +811,6 @@
 
       /* =======================================================================
          1. AUDITED PURE ALTERNATIVE ROCK CATALOG (139 ARTISTS)
-         Format: [genreKey, "Artist|Track1;Track2;..."]
          ======================================================================= */
       const GENRE_LABELS = {
         "all": "All",
@@ -889,12 +872,12 @@
 
       const RAW_CATALOG = [
         // ==================== JP ALT ====================
-        ["jp-alt", "NUMBER GIRL|透明少女;OMOIDE IN MY HEAD;鉄風 鋭くなって;IGGY POP FAN CLUB;NUM-AMI-DABUTZ;遅れてきた少女;桜のダンス;性的少女;水色革命;U-REI;TATTOOあり;転校生;日常に生きる少女;都市彫刻;ウェイ?;タッチ;TRAMPOLINE GIRL;ZEGEN VS UNDERCOVER;DESTRUCTION BABY;YOUNG GIRL SEVENTEEN SEXUALLY KNOWING"],
+        ["jp-alt", "NUMBER GIRL|透明少女;OMOIDE IN MY HEAD;鉄風 鋭くなって;IGGY POP FAN CLUB;NUM-AMI-DABUTZ;桜のダンス;性的少女;水色革命;U-REI;TATTOOあり;転校生;日常に生きる少女;ウェイ?;タッチ;TRAMPOLINE GIRL;ZEGEN VS UNDERCOVER;DESTRUCTION BABY;YOUNG GIRL SEVENTEEN SEXUALLY KNOWING"],
         ["jp-alt", "ZAZEN BOYS|HONNOJI;KIMOCHI;COLD BEAT;HIMITSU GIRL'S TOP SECRET;RIFF MAN;Asobi;サイボーグのオバケ;ポテトサラダ;自問自答;IKASAMA LOVE;Weekend;はあとぶれいく;永遠少女"],
-        ["jp-alt", "bloodthirsty butchers|7月;ファウスト;襟が揺れる;開けっ放しの窓;プールサイド;デストロイヤー;散文とブルース;燃える、想い;3月;ギタリストを殺さないで;9月;11月;サラバ世界君主;ジャック・ニコルソン;nagisanite"],
-        ["jp-alt", "eastern youth|青すぎる空;ソンゲントジユウ;沸点36℃;踵鳴る;砂塵の彼方へ;矯正視力〇・六;街の底;夏の日の午後;夜明けの歌;男子畢生危機一髪;雨曝しなら濡れるがいいさ;ナニクソ節;一切合切太陽みたいに輝く"],
+        ["jp-alt", "bloodthirsty butchers|7月;ファウスト;襟が揺れる;開けっ放しの窓;プールサイド;デストロイヤー;散文とブルース;燃える、想い;3月;ギタリストを殺さないで;9月/September;11月;サラバ世界君主;ジャック・ニコルソン;nagisanite"],
+        ["jp-alt", "eastern youth|青すぎる空;ソンゲントジユウ;沸点36℃;踵鳴る;砂塵の彼方へ;矯正視力0.6;街の底;夏の日の午後;夜明けの歌;男子畢生危機一髪;雨曝しなら濡れるがいいさ;ナニクソ節;一切合切太陽みたいに輝く"],
         ["jp-alt", "syrup16g|生活;翌日;真空;落堕;Reborn;リアル;天才;神のカルマ;水色の風;パープルムカデ;センチメンタル;負け犬;正常;汚れたいだけ;Sonic Disorder;きこえるかい;無効日;My Song;不眠症;月になって"],
-        ["jp-alt", "ART-SCHOOL|DIVA;シャーロット;スカーレット;FADE TO BLACK;乾いた花;プール;ロリータ・キルズ・ミー;1985;その指で;ウィノナライダー・アンドロイド;夜の子供たち;MISS WORLD;UNDER MY SKIN;サッドマシーン;リグレット;テュペロ・ハニー"],
+        ["jp-alt", "ART-SCHOOL|DIVA;シャーロット;スカーレット;FADE TO BLACK;乾いた花;プール;ロリータ・キルズ・ミー;1965;その指で;ウィノナライダー・アンドロイド;夜の子供たち;MISS WORLD;UNDER MY SKIN;サッドマシーン;リグレット;テュペロ・ハニー"],
         ["jp-alt", "ゆらゆら帝国|ゆらゆら帝国で考え中;夜行性の生き物3匹;空洞です;ズックにロック;発光体;貫通;待ち人;美しい;できない;午前3時のファズギター;冷たいギフト;ラメのパンタロン;ロボットでした;ソフトに死んでいる;タコ物語"],
         ["jp-alt", "坂本慎太郎|幽霊の気分で;まともがわからない;あなたもロボットになれる;死者より;できれば愛を;物語のように;まだ平気？;ディスコって;小舟;ナマで踊ろう;君はそう決めた;スーパーカルト誕生"],
         ["jp-alt", "くるり|東京;ばらの花;ワンダーフォーゲル;ワールズエンド・スーパーノヴァ;虹;ハイウェイ;赤い電車;琥珀色の街、上海蟹の朝;宿はなし;ロックンロール;街;青い空;春風;さよならストレンジャー;リバー;Jubilee;ブレーメン"],
@@ -904,26 +887,26 @@
         ["jp-alt", "相対性理論|LOVEずっきゅん;地獄先生;スマトラ警備隊;品川ナンバー;ミス・パラレルワールド;チャイナアドバイス;バーモント・キッス;気になるあの娘;FLASHBACK;四角革命;ペペロンチーノ・キャンディ;小学館;シンデレラ;キッズ・ノーリターン"],
         ["jp-alt", "ASIAN KUNG-FU GENERATION|リライト;ソラニン;遥か彼方;ループ&ループ;君という花;アンダースタンド;羅針盤;ブラックアウト;ブルートレイン;或る街の群青;新世紀のラブソング;未来の破片"],
         ["jp-alt", "MASS OF THE FERMENTING DREGS|ハイライト;このスピードの先へ;青い、濃い、橙色の日;エンドロール;かくいうもの;ワールドイズユアーズ;ひきずるビート;スローモーションリプレイ"],
-        ["jp-alt", "羊文学|1999;あいまいでいいよ;砂漠のきみへ;光るとき;マヨイガ;OOPARTS;ロマンス;天国;more than words;人間だった;恋なんて;祈り;天気予報;パーティーはすぐそこ;FOOL;burning"],
+        ["jp-alt", "羊文学|1999;あいまいでいいよ;砂漠のきみへ;光るとき;マヨイガ;OOPARTS;ロマンス;天国;more than words;人間だった;恋なんて;祈り;天気予報;パーティーはすぐそこ;FOOL;Burning"],
         ["jp-alt", "リーガルリリー|リッケンバッカー;蛍狩り;1997;トランジスタラジオ;はしるこども;アルケミラ;ぶらんこ;東京;魔女;うつくしいひと;ゴールド・トレイン;ジョニー;キラキラの灰;天きりん"],
         ["jp-alt", "カネコアヤノ|抱擁;カウボーイ;アーケード;愛のままを;爛漫;祝日;恋しい日々;光の方へ;退屈な日々;腕の中でしか眠れない猫のように;わたしたちへ;ロマンス宣言;セゾン;ぼくら花束みたいに寄り添って;さよーならあなた;車窓より"],
-        ["jp-alt", "betcover!!|NOBORU;告白;超人;回転・天使;幽霊;鉄に生まれたら;島;翔けろ;イカとタコ;バーチャル性交;中学生;平和の大使;ロックンロールタム;壁"],
+        ["jp-alt", "betcover!!|NOBORU;告白;超人;回転・天使;幽霊;鉄に生まれたら;島;翔けろ;バーチャルセックス;中学生;平和の大使;ロックンロールタム;壁"],
         ["jp-alt", "踊ってばかりの国|東京;君を思う;悪魔の子供;それで幸せ;サイケデリアマン;ghost;ニーチェ;踊ってばかりの国;光の中に;バケツの中でも;世界が見たい;シャクナゲ;Boy;evergreen"],
         ["jp-alt", "GEZAN|東京;忘炎;絶対無敵;赤い目;DNA;証明;Body O'Clock;誅犬;JUST LOVE;NO WAR"],
         ["jp-alt", "andymori|1984;すごい速さ;ベンガルトラとウィスキー;革命;クラブナイト;投げKISSをあげるよ;都会を走る猫;兄弟;ユートピア;フォローミー;グロリアス軽トラ;シンガー;ベースマン;青い空"],
-        ["jp-alt", "ハヌマーン|猿の学生;妖怪ディスコ;幸福のしっぽ;ワールドワイド・ボクシング;トラベルプランナー;アナーキー・イン・ザ・1K;リボルバー;比喩で濁る歌;アパルトの中の恋人達;ワンナイト・アルカホリック"],
+        ["jp-alt", "ハヌマーン|猿の学生;幸福のしっぽ;トラベルプランナー;アナーキー・イン・ザ・1K;リボルバー;比喩で濁る歌;アパルトの中の恋人達;ワンナイト・アルカホリック"],
         ["jp-alt", "Laura day romance|well well;書きたい;fever;sweet vertigo;wake up call;透明;転校生;Young life;sad number;リグレットベイビーズ;プラットフォーム;花束を編む"],
         ["jp-alt", "THE NOVEMBERS|こわれる;Misstopia;今日も生きたね;鉄の夢;黒い虹;Xeno;BAD DREAM;Hallelujah;ブルックリン最終出口;楽園;クララ"],
         ["jp-alt", "People In The Box|旧市街;聖者たち;気球;ニムロッド;翻訳機;月曜日/無菌室;土曜日/待合室;球体;完璧な庭;水曜日/密室;日曜日/乖離;ベルリン;ヨーロッパ;ストックホルム"],
         ["jp-alt", "OGRE YOU ASSHOLE|ピンホール;ヘッドライト;バランス;フラッグ;ロープ;ムダがないって素晴らしい;見えないルール;朝;アドバンテージ;タニシ;夜の船;ペーパークラフト"],
         ["jp-alt", "BURGER NUDS|ミナソコ;鋼鉄の朝;自己暗示の日;エコー;冷たい水;ANALYZE;逆光;草の花;タネリ"],
-        ["jp-alt", "PK shampoo|京都線;奇跡;夜間通用口;神崎川;星;白紙委任状;市営地下鉄;君の秘密になりたい;星をみるひと;S区宗教音楽公論"],
+        ["jp-alt", "PK shampoo|京都線;奇跡;夜間通用口;神崎川;星;白紙委任状;市営ギャンブル;君の秘密になりたい;星をみるひと;S区宗教音楽公論"],
         ["jp-alt", "the pillows|Funny Bunny;ハイブリッド レインボウ;Ride on shooting star;ストレンジ カメレオン;LAST DINOSAUR;LITTLE BUSTERS;スケアクロウ;アナザーモーニング;バビロン 天使の詩;MY FOOT"],
-        ["jp-alt", "LOSTAGE|手紙;NEVERLAND;戦争;コンクリート;青い花;春の嵐;GOOD LUCK"],
-        ["jp-alt", "MO'SOME TONEBENDER|Future is NOW;ロッキンルーラ;GREEN & GOLD;ペチカ;BIG-S;青年は荒野をめざす;Shining"],
+        ["jp-alt", "LOSTAGE|手紙;NEVERLAND;戦争;青い花;春の嵐;GOOD LUCK"],
+        ["jp-alt", "MO'SOME TONEBENDER|Future is NOW;ロッキンルーラ;GREEN & GOLD;ペチカ;BIG-S;Shining"],
         ["jp-alt", "toddle|Chase It;Vacantly;Recollection;a sight;sweet home"],
-        ["jp-alt", "54-71|ceiling;daddy;bobo;beyonce;uh"],
-        ["jp-alt", "w.o.d.|1994;STARS;バニラ・スカイ;丸い真理を蹴り上げて、マリー。;リビドー;イカロス;オレンジ;My Generation;楽園"],
+        ["jp-alt", "54-71|ceiling"],
+        ["jp-alt", "w.o.d.|1994;STARS;バニラ・スカイ;丸い真理を蹴り上げて、マリー。;リビド;イカロス;オレンジ;My Generation;楽園"],
         ["jp-alt", "ドミコ|こんなのおかしくない？;ペーパーロールスター;まどろまない;化けよ;血を嫌い肉を好む;地動説;ロースト・ビーチ・ベイベー;問題発生です;くじらの巣"],
         ["jp-alt", "Khaki|裸の王様;お祝い;車を飛ばして;Undercurrent;子宮;害虫"],
         ["jp-alt", "ブランデー戦記|Musica;Kids;ストックホルムの箱;悪夢のような;Coming-of-age Story;27:00;僕らの日々;春"],
@@ -934,27 +917,27 @@
         ["shoegaze", "きのこ帝国|クロノスタシス;海と花束;ユーリカ;東京;退屈しのぎ;明日にはすべてが終わるとして;ヴァージン・スーサイド;国道スロープ;ミュージシャン;夜の鷹;怪獣の腕のなか;WHIRLPOOL;春と修羅;足首;夜が明けたら;スクールフィクション"],
         ["shoegaze", "宇宙ネコ子|ただいま。;びりーぶ;日常;ガラスの瞳;君のように生きれたら;Parks;オンライン・ラブ;Summer;Divine Hammer;Virgin Suicide"],
         ["shoegaze", "揺らぎ|Night is Young;Horizon;Sunlight;bedside;Unreachable;Soon;While My Hands Are Still Warm;I Want You By My Side;Path of the Lost"],
-        ["shoegaze", "17歳とベルリンの壁|終日;プリズム;幻影;加速する世界;透明な少女;反射;蒼い部屋"],
-        ["shoegaze", "For Tracy Hyde|Floor;Underwater Girl;Snooze;Chewing Gum Weekend;Out Of The Blue;Theme for First Love;Just Another Day;Shady Lane Sherbet;Ghost Town;Estuary"],
+        ["shoegaze", "17歳とベルリンの壁|終日;プリズム;加速する世界;透明な少女;反射;蒼い部屋"],
+        ["shoegaze", "For Tracy Hyde|Floor;Underwater Girl;Snooze;Chewing Gum Weekend;Theme for First Love;Just Another Day;Shady Lane Sherbet;Ghost Town;Estuary"],
         ["shoegaze", "Luby Sparks|Thursday;One Last Girl;Tangerine;Pop. 1979;Honey;Depression;Perfect;Hateful Summer;Somewhere"],
         ["shoegaze", "Pasteboard|Squall;Breakbeats;Flipper;Cacao;Shoe-Gazer"],
         ["shoegaze", "COALTAR OF THE DEEPERS|DIYLAND;THE VISITORS;AOI;SUMMER GAZER '92;KILLING AN ARAB;DEAR FUTURE;WATERBIRD;SUBMERGE"],
-        ["shoegaze", "東京酒吐座|japan shoegazer as only one;silent scream;Bright;12.16;4am"],
+        ["shoegaze", "東京酒吐座|japan shoegazer as only one;Silent Lies;Bright;12.16;4am"],
         ["shoegaze", "honeydip|GROOVY GOD;SUMMER'S GONE;STARLIGHT;PLANETARIUM"],
         ["shoegaze", "死んだ僕の彼女|yume no naka de;8月の終わり;はじめてのうた;Sweet Days and Her Last Kiss;少女の秘密"],
         ["shoegaze", "溶けない名前|制服を脱いで;少女の祈り;夕暮れの街"],
         ["shoegaze", "くだらない1日|やるせない;ぼくのすべて;記憶"],
         ["shoegaze", "Luminous Orange|Walkblind;Drop You Vivid Colours;Untold"],
-        ["shoegaze", "Cruyff in the Bedroom|sunflower;caramel;fickle;clear;cry baby"],
+        ["shoegaze", "Cruyff in the Bedroom|sunflower;fickle;clear;cry baby"],
         ["shoegaze", "Hartfield|Liar, Liar;In My Mind;True Color, True Lie;Sometime, Somewhere;Beautiful"],
-        ["shoegaze", "Plastic Girl in Closet|PAINT;COCORO;EYE;TEENAGE;MELANCHOLIA;CANDY"],
+        ["shoegaze", "Plastic Girl in Closet|PAINT;COCORO;E.Y.E;TEENAGE;MELANCHOLIA;CANDY"],
         ["shoegaze", "エイプリルブルー|ベイビーブルー;スターライト;イノセンス;花とか星とか;エイプリルブルー;フラッシュバック;サンデー"],
         ["shoegaze", "SPOOL|be my baby;Supernova;sway;cyan;time;siren;all my love"],
-        ["shoegaze", "雪国|東京;青になる;海を忘れた街;ステレオ"],
+        ["shoegaze", "雪国|東京;海を忘れた街;ステレオ"],
         ["shoegaze", "downt|13月;AM4:50;Mizu;A;キク;Whale;前奏"],
 
         // ==================== POST / MATH ====================
-        ["post-math", "toe|グッドバイ;孤独の発明;むこう岸が視る夢;Two Moons;エソテリック;Tremolo+Delay;C;ラストナイト;すべてをここに;After Image;I Dance Alone;Past and Language;F_A_R;My Little Wish"],
+        ["post-math", "toe|グッドバイ;孤独の発明;むこう岸が視る夢;Two Moons;エソテリック;Tremolo+Delay;C;ラストナイト;After Image;I Dance Alone;Past and Language;F_A_R;My Little Wish"],
         ["post-math", "tricot|おちゃんせんすぅす;爆裂パニエさん;POOL;99.974℃;庭;メロンソーダ;節約家;18,19;悪戯;ひとやすみ;餌にもなれない;おもてなし;E;ポークジンジャー;真っ黒"],
         ["post-math", "凛として時雨|Telecastic fake show;DISCO FLIGHT;JPOP Xfile;想像のSecurity;感覚UFO;nakano kill you;I was music;Sadistic Summer;a 7days wonder;傍観;abnormalize;illusion is mine;鮮やかな殺人;夕景の記憶;missing ling"],
         ["post-math", "LITE|Infinite Mirror;Ghost Dance;Ef;Bond;Echolocation;Blizzard;D;Contemporary Disease"],
@@ -979,15 +962,15 @@
 
         // ==================== INDIE / LO-FI ====================
         ["indie-lofi", "ミツメ|煙突;あこがれ;エスパー;漂う船;忘れる;タイムマシン;霧の中;せめて眠るまえに;ディレイ;睡魔;fly me to the mars;クラゲ;三角定規;フィクション;トニック・ラブ"],
-        ["indie-lofi", "笹川真生|食虫植物;あかいいと;異邦人;うろんなひと;官能と飽食;そこにいる;美しい顔;わたしはまちがい;日本の九月の気節について;サニーサイドへようこそ;ないものねだり;抜殻"],
+        ["indie-lofi", "笹川真生|食虫植物;あかいいと;異邦人;うろんなひと;官能と飽食;そこにいる;美しい顔;わたしはまちがい;日本の九月の気層です;サニーサイドへようこそ;ないものねだり;抜殻"],
         ["indie-lofi", "文藝天国|破壊的価値創造;宿命論とチューリップ;夢の香りのする朝に。;ゴールデン・ドロップ;メタンハイドレート;フィルムカメラ;緑地化計画;生活をとめて;シュノーケル;ブルーミング;天使入門;おいしい涙;初恋;マリアージュ;翳りの讃歌"],
         ["indie-lofi", "Homecomings|HURTS;Cakes;Smoke;Songbirds;PLAY YARD SYMPHONY;Hull Down;Moving Day Part 2"],
-        ["indie-lofi", "青葉市子|いきのこり●ぼくら;機械仕掛乃宇宙;月の丘;Porcelain;私の鳥;サーカスナイト;太陽さん;Seabed Eden;アンディーヴと眠って;amuletum;火星の夕焼け;月のかけら"],
+        ["indie-lofi", "青葉市子|いきのこり●ぼくら;機械仕掛乃宇宙;月の丘;Porcelain;私の鳥;太陽さん;Seabed Eden;アンディーヴと眠って;amuletum;火星の夕焼け;月のかけら"],
         ["indie-lofi", "空気公団|レモンを買おう;旅をしませんか;紛れて誰を言え;窓辺;優しさ;休日;きれいなもの"],
         ["indie-lofi", "君島大空|遠視のコントラルト;午後の反射光;笑止;散瞳;19℃;沈む体;都合;火傷に雨;光暈;回転扉ブルース;c r a z y"],
         ["indie-lofi", "崎山蒼志|五月雨;國;夏至;嘘じゃない;燈;潜水"],
         ["indie-lofi", "Lamp|恋人へ;ゆめうつつ;6号室;八月の詩情;ひろがるなみだ;二十歳の恋;さち子;雨降る夜の向こう;冷ややかな情景;最後の恋;車窓"],
-        ["indie-lofi", "ペトロールズ|雨;ホロウェイ;燃料;アンバー;Profile;表現;闖入者"],
+        ["indie-lofi", "ペトロールズ|雨;ホロウェイ;燃料;amber;Profile;表現;闖入者"],
         ["indie-lofi", "折坂悠太|坂道;朝顔;逢引;炎;鶫;芍薬;悪魔"],
         ["indie-lofi", "家主|生活の礎;近づく;路地;NFP;ぜんまいじかけ;カメラ"],
         ["indie-lofi", "DYGL|Let's Get Into Your Car;Waste of Time;Bad Kicks;Come Together;Don't Know Where It Is"],
@@ -997,9 +980,9 @@
         ["indie-lofi", "シャムキャッツ|AFTER HOURS;渚;MODELS;GIRL AT THE BUS STOP;洗濯機"],
         ["indie-lofi", "スカート|静かな夜がいい;ストーリー;駆ける;視界良好;ランプトン"],
         ["indie-lofi", "cero|Summer Soul;Orphans;魚の骨 鳥の羽根;街の報せ;わたしのすがた"],
-        ["indie-lofi", "幽体コミュニケーションズ|ショートショート;ミュウ;巡礼;旅する海"],
+        ["indie-lofi", "幽体コミュニケーションズ|ショートショート;ミュウ;季節を巡礼して生きている;旅する海"],
         ["indie-lofi", "トリプルファイヤー|スキルアップ;次やったら殴る;面白いパーティー;トラック;野球選手になるために;相席屋に行きたい;お酒を飲むと楽しいね;ギフテッド"],
-        ["indie-lofi", "森は生きている|日々の泡沫;煙夜の夢;ロンド;プレリュード;グッド・ナイト"],
+        ["indie-lofi", "森は生きている|日々の泡;煙夜の夢;ロンド;プレリュード;グッド・ナイト"],
         ["indie-lofi", "NOT WONK|Laughing Nerds and a Wallflower;Down the Valley;Subtle Flicker;This Ordinary;Shattered;200530"],
         ["indie-lofi", "No Buses|Tic;Girl;With or Without It;Cut My Nails;Pretty Old Man;Ill Humor;Number Four or Five"],
         ["indie-lofi", "田中ヤコブ|THE FOG;ミミコ、味になる;BIKE;えかき;にほひ;小舟"],
@@ -1038,7 +1021,6 @@
         ["us-uk", "Black Country, New Road|Concorde;The Place Where He Inserted the Blade;Chaos Space Marine;Sunglasses;Athens, France;Bread Song"]
       ];
 
-      // Parse compact catalog into flat track objects with sequential index numbers
       const CATALOG = [];
       let seqId = 1;
       RAW_CATALOG.forEach(function (entry) {
@@ -1067,8 +1049,8 @@
       const STORAGE_SAVED = "still_saved_v12";
       const STORAGE_HISTORY = "still_history_v12";
       const STORAGE_THEME = "still_theme_v12";
-      const API_TIMEOUT_MS = 4500;
-      const DEBOUNCE_NEXT_MS = 180;
+      const API_TIMEOUT_MS = 3500;
+      const DEBOUNCE_NEXT_MS = 450;
 
       const isIOS = /iP(hone|od|ad)/.test(navigator.userAgent) ||
         (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -1114,9 +1096,7 @@
           if (savedTheme === "paper" || savedTheme === "noir") {
             applyTheme(savedTheme, false);
           }
-        } catch (e) {
-          // Ignore storage restrictions
-        }
+        } catch (e) {}
       }
 
       function persistSaved() {
@@ -1176,7 +1156,7 @@
       }
 
       /* =======================================================================
-         4. MULTI-STAGE ITUNES SEARCH API (OFFICIAL JP trackViewUrl + HIGH HIT RATE)
+         4. RATE-LIMIT-SAFE ITUNES SEARCH API (MAX 1-2 CALLS, JP STORE ONLY)
          ======================================================================= */
       const NON_ORIGINAL_RE = /(karaoke|カラオケ|オルゴール|orgel|music box|piano cover|tribute|カバー|cover|instrumental|off vocal|8-bit|lullaby|ringtone)/i;
 
@@ -1214,7 +1194,7 @@
         return list.filter(Boolean);
       }
 
-      function parseItunesResponse(data, track, country, requireArtistMatch) {
+      function parseItunesResponse(data, track) {
         if (!data || !Array.isArray(data.results) || data.results.length === 0) return null;
 
         const artistCandidates = getArtistCandidates(track.artist);
@@ -1239,8 +1219,6 @@
               break;
             }
           }
-
-          if (requireArtistMatch && !artistMatched) return;
 
           let score = 0;
           if (artistMatched) score += 20;
@@ -1268,14 +1246,13 @@
 
         const year = best.releaseDate ? String(best.releaseDate).slice(0, 4) : "";
         const canStream = best.isStreamable !== false;
-        const isJpStore = country === "JP";
 
         return {
           artwork: best.artworkUrl100 || "",
           previewUrl: best.previewUrl || "",
           album: best.collectionName || "",
           year: year,
-          appleUrl: (isJpStore && canStream && best.trackViewUrl) ? cleanAppleUrl(best.trackViewUrl) : ""
+          appleUrl: (canStream && best.trackViewUrl) ? cleanAppleUrl(best.trackViewUrl) : ""
         };
       }
 
@@ -1294,7 +1271,7 @@
             if (!settled) {
               settled = true;
               cleanup();
-              resolve({ ok: false, data: null });
+              resolve({ ok: false, rateLimited: false, data: null });
             }
           }, API_TIMEOUT_MS);
 
@@ -1303,7 +1280,7 @@
               settled = true;
               clearTimeout(timer);
               cleanup();
-              resolve({ ok: true, data: data });
+              resolve({ ok: true, rateLimited: false, data: data });
             }
           };
 
@@ -1312,7 +1289,7 @@
               settled = true;
               clearTimeout(timer);
               cleanup();
-              resolve({ ok: false, data: null });
+              resolve({ ok: false, rateLimited: false, data: null });
             }
           };
 
@@ -1321,10 +1298,10 @@
         });
       }
 
-      async function queryItunes(term, country) {
+      async function queryItunesJp(term) {
         const url = "https://itunes.apple.com/search?term=" +
           encodeURIComponent(term) +
-          "&media=music&entity=song&limit=10&country=" + country;
+          "&media=music&entity=song&limit=8&country=JP";
 
         const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
         const timer = setTimeout(function () {
@@ -1334,12 +1311,19 @@
         try {
           const res = await fetch(url, controller ? { signal: controller.signal } : undefined);
           clearTimeout(timer);
+          if (res.status === 403 || res.status === 429) {
+            return { ok: false, rateLimited: true, data: null };
+          }
           if (res.ok) {
             const data = await res.json();
-            return { ok: true, data: data };
+            return { ok: true, rateLimited: false, data: data };
           }
+          return { ok: false, rateLimited: false, data: null };
         } catch (err) {
           clearTimeout(timer);
+          if (err && err.name === "AbortError") {
+            return { ok: false, rateLimited: false, data: null };
+          }
         }
 
         return await fetchJsonpRaw(url);
@@ -1348,58 +1332,33 @@
       async function fetchTrackMedia(track, seq) {
         if (itunesCache.has(track.id)) return itunesCache.get(track.id);
 
-        const attempts = [
-          { term: track.artist + " " + track.title, country: "JP", strict: false }
-        ];
+        const primaryTerm = track.artist + " " + track.title;
+        const firstRes = await queryItunesJp(primaryTerm);
+        if (seq !== state.renderSeq || firstRes.rateLimited) return null;
 
-        const cleanTerm = stripSymbols(track.artist) + " " + stripSymbols(track.title);
-        if (cleanTerm !== (track.artist + " " + track.title)) {
-          attempts.push({ term: cleanTerm, country: "JP", strict: false });
-        }
+        let parsed = firstRes.ok ? parseItunesResponse(firstRes.data, track) : null;
+        let hadNetworkSuccess = firstRes.ok;
 
-        const aliases = ARTIST_ALIASES[track.artist];
-        if (Array.isArray(aliases) && aliases.length > 0) {
-          attempts.push({ term: aliases[0] + " " + track.title, country: "JP", strict: false });
-        }
+        if (!parsed && firstRes.ok) {
+          const aliases = ARTIST_ALIASES[track.artist];
+          const altTerm = (Array.isArray(aliases) && aliases.length > 0)
+            ? (aliases[0] + " " + stripSymbols(track.title))
+            : (stripSymbols(track.artist) + " " + stripSymbols(track.title));
 
-        attempts.push({ term: track.title, country: "JP", strict: true });
-
-        // US fallback only for 30s preview & metadata (never overwrites JP Apple Music URL)
-        const usArtist = (Array.isArray(aliases) && aliases.length > 0) ? aliases[0] : track.artist;
-        attempts.push({ term: usArtist + " " + stripSymbols(track.title), country: "US", strict: true });
-
-        let bestResult = null;
-        let hadNetworkSuccess = false;
-
-        for (let i = 0; i < attempts.length; i++) {
-          if (seq !== state.renderSeq) return null;
-
-          const att = attempts[i];
-          const res = await queryItunes(att.term, att.country);
-          if (!res.ok) continue;
-          hadNetworkSuccess = true;
-
-          const parsed = parseItunesResponse(res.data, track, att.country, att.strict);
-          if (!parsed) continue;
-
-          if (!bestResult) {
-            bestResult = parsed;
-          } else {
-            if (!bestResult.previewUrl && parsed.previewUrl) bestResult.previewUrl = parsed.previewUrl;
-            if (!bestResult.artwork && parsed.artwork) bestResult.artwork = parsed.artwork;
-            if (!bestResult.album && parsed.album) bestResult.album = parsed.album;
-            if (!bestResult.year && parsed.year) bestResult.year = parsed.year;
-            if (!bestResult.appleUrl && parsed.appleUrl) bestResult.appleUrl = parsed.appleUrl;
+          if (altTerm && altTerm !== primaryTerm) {
+            const secondRes = await queryItunesJp(altTerm);
+            if (seq !== state.renderSeq || secondRes.rateLimited) return null;
+            if (secondRes.ok) {
+              hadNetworkSuccess = true;
+              parsed = parseItunesResponse(secondRes.data, track);
+            }
           }
-
-          // Stop early once we have both JP Apple Music URL and a 30s preview
-          if (bestResult.appleUrl && bestResult.previewUrl) break;
         }
 
         if (hadNetworkSuccess) {
-          itunesCache.set(track.id, bestResult);
+          itunesCache.set(track.id, parsed);
         }
-        return bestResult;
+        return parsed;
       }
 
       /* =======================================================================
@@ -1764,7 +1723,6 @@
         }
       });
 
-      // Instant startup
       loadStorage();
       renderTrack(drawNextTrack("all"), true, false, true);
     })();
